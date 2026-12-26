@@ -198,7 +198,8 @@
    "who": "clive",
    "text": "He's had a baby.",
    "gap": 0.9,
-   "hush": true
+   "hush": true,
+   "take": 2
   }
  ]
 }

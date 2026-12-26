@@ -1,34 +1,47 @@
-"""Voices, music and effects for one episode: python engine/sound.py <episode>.
+"""Mix one episode: python engine/sound.py <episode>.
 
-Reads episodes/<episode>/script.json, writes out/<episode>/mix.wav and timing.json.
+Reads script.json and the recordings made by voices.py, adds music and effects, and writes
+out/<episode>/mix.wav and timing.json.
 """
 import json
-import os
 import sys
 from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-from kokoro_onnx import Kokoro
+
+from voices import clip
 
 ROOT = Path(__file__).resolve().parent.parent
-MODELS = Path(os.environ.get("KOKORO_DIR", ROOT / "models"))
 SR = 24000
-# voice, speed, pitch multiplier
-CAST = {"clive": ("bm_george", 1.08, 1), "dave": ("bm_lewis", 1.12, 1), "vet": ("bf_emma", 1.05, 1),
-        "jess": ("bf_emma", 1.08, 1), "boss": ("bf_isabella", 1.0, 1), "parrot": ("bf_isabella", 1.0, 1.45),
-        "hoover": ("bm_lewis", 0.8, 0.6)}
+PITCH = {"parrot": 1.45, "hoover": .6}   # played faster or slower than recorded
 rng = np.random.default_rng(3)
 
 
-def speak(kokoro, line):
-    voice, speed, pitch = CAST[line["who"]]
-    a, _ = kokoro.create(line.get("say", line["text"]), voice=voice, speed=speed, lang="en-gb")
-    loud = np.where(np.abs(a) > .01)[0]
-    a = a[max(0, loud[0] - 400):loud[-1] + 1200]
+def speak(ep, line):
+    path = clip(ep, line)
+    if not path.exists():
+        sys.exit(f"{ep}: not recorded yet: {line['text']!r}. Run engine/voices.py {ep}")
+    a, sr = sf.read(path)
+    assert sr == SR
+    loud = np.where(np.abs(a) > .02 * np.abs(a).max())[0]
+    a = a[max(0, loud[0] - 400):loud[-1] + 1800]
+    pitch = PITCH.get(line["who"], 1)
     if pitch != 1:
         a = np.interp(np.linspace(0, len(a) - 1, int(len(a) / pitch)), np.arange(len(a)), a)
-    return a / np.abs(a).max() * .85
+    a[-600:] *= np.linspace(1, 0, 600)
+    # even loudness between lines, without clipping
+    level = np.sqrt(np.mean(a[np.abs(a) > .02] ** 2))
+    return np.clip(a * .16 / level, -.95, .95)
+
+
+def pauses(a, shortest=.14):
+    """Silences inside a line as [start, end] seconds, so captions can wait for the voice."""
+    n = SR // 50
+    level = np.sqrt(np.mean(a[:len(a) // n * n].reshape(-1, n) ** 2, axis=1))
+    quiet = np.concatenate([[False], level < .05 * level.max(), [False]]).astype(int)
+    edges = np.flatnonzero(np.diff(quiet)).reshape(-1, 2) / 50
+    return [[round(float(x), 2), round(float(y), 2)] for x, y in edges if y - x >= shortest and x > 0 and y < len(a) / SR - .1]
 
 
 def put(buf, t, x):
@@ -93,12 +106,12 @@ def build(ep):
     script = json.loads((ROOT / "episodes" / ep / "script.json").read_text())
     out = ROOT / "out" / ep
     out.mkdir(parents=True, exist_ok=True)
-    kokoro = Kokoro(str(MODELS / "kokoro-v1.0.int8.onnx"), str(MODELS / "voices-v1.0.bin"))
     t, parts, timing, hush, cues = 0, [], [], [], []
     for line in script["lines"]:
-        a, gap = speak(kokoro, line), line.get("gap", .12)
+        a, gap = speak(ep, line), line.get("gap", .12)
         d = len(a) / SR
-        timing.append({"shot": line["shot"], "who": line["who"], "text": line["text"], "t": round(t, 3), "d": round(d, 3), "g": gap})
+        timing.append({"shot": line["shot"], "who": line["who"], "text": line["text"], "t": round(t, 3), "d": round(d, 3), "g": gap,
+                       "pauses": pauses(a)})
         cues += [(name, t + at) for name, at in line.get("fx", [])]
         if line.get("hush"):
             hush.append((t - .3, t + d + gap))

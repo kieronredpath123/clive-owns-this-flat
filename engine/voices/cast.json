@@ -1,0 +1,13 @@
+{
+ "words": {
+  "clive": "There is another landlord in this building. He lives in the cupboard. He has never paid for anything. He has one leg, and no face. And people just... trust him.",
+  "dave": "Clive, mate, come on. I'm trying to get some work done here. Fine, you can sit there. Good boy.",
+  "jess": "Oh, hello you. Aren't you lovely? Don't look at me like that. I live here now.",
+  "boss": "Thanks, everyone. Honestly, that was very clear. Let's pick this up again on Monday."
+ },
+ "aliases": {
+  "vet": "jess",
+  "parrot": "jess",
+  "hoover": "dave"
+ }
+}

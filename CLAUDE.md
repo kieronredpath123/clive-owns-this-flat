@@ -1,4 +1,4 @@
-# Clive the Landlord
+# Clive Owns This Flat
 
 3D animated comedy shorts for their own TikTok account. Owner: Kieron. Separate from FinShorts: never share its
 Upload-Post profile, scripts or state.
@@ -21,10 +21,12 @@ between what he says and what we see. Dave is kind and tired. Jess is Dave's gir
 - `episodes/<id>/script.json`: lines (shot, who, text, gap, `fx`, `hush` = music stops, `say` = spoken differently), hook card, caption.
 - `episodes/<id>/shots.js`: one function per shot id. An episode without it is written but not animated yet.
 - `engine/stage.js`: reusable cast, props, rooms, camera. Add new props and rooms here.
-- `engine/sound.py <id>`: voices (Kokoro, free), music, effects, timing. `engine/render.js <id>`: the video, or
+- `engine/voices.py <id>`: records new or changed lines (free, slow) into `episodes/<id>/voice/`; commit them. Add `"take": 2` to a line
+  to re-record it. Kieron picked Clive's voice (`engine/voices/clive.flac`): don't change it.
+- `engine/sound.py <id>`: mixes voices, music and effects, and sets the timing. `engine/render.js <id>`: the video, or
   `engine/render.js <id> stills 1,5,20` for check frames. Always look at stills of every shot before a full render.
 - Workflow `episode`: run by hand to render; its daily run posts the next approved episode when posting is on.
 
 ## Setup
-`npm ci`, `pip install -r requirements.txt`, ffmpeg, and the two Kokoro model files in `models/` (URLs in the workflow).
+`npm ci`, `pip install -r requirements.txt`, ffmpeg. To record voices as well: `requirements-voices.txt`.
 Repo secret `UPLOAD_POST_API_KEY`; repo variables `UPLOAD_POST_USER` (this account's own profile) and `POSTING_ENABLED`.

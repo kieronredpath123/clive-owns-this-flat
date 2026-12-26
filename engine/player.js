@@ -9,7 +9,16 @@ const SH=EP.default(kit);
 const shots=[];EV.forEach((e,i)=>{const end=i+1<EV.length?EV[i+1].t:e.t+e.d+e.g;const n=i&&EV[i-1].shot==e.shot?1:0;shots.push({...e,end,n})});
 window.DUR=shots.at(-1).end;
 const HL=new Set((SC.highlight??[]).map(w=>w.toUpperCase()));
-const chunk=shots.map(s=>{const w=(s.text).split(' ').filter(x=>x!='...'),wt=w.map(x=>x.length+2+(/[.!?]$/.test(x)?5:/,$/.test(x)?3:0)),tot=wt.reduce((a,b)=>a+b,0)-(/[.!?]$/.test(w.at(-1))?5:0);let c=0,out=[],cur=[];w.forEach((x,i)=>{const a=s.t+s.d*c/tot;c+=wt[i];cur.push({x,a});const nx=w[i+1];if(!nx||/[.!?,]$/.test(x)||cur.map(q=>q.x).join(' ').length+nx.length>15){out.push(cur);cur=[]}});return out});
+// When each word starts: spread the words over the voiced time by length, then after punctuation snap to where the voice picks up again.
+function wordTimes(s,w){
+  const len=w.map(x=>x.length+1),total=len.reduce((a,b)=>a+b,0),ps=s.pauses??[];
+  const voiced=s.d-ps.reduce((a,p)=>a+p[1]-p[0],0);let c=0;
+  return w.map((x,i)=>{let at=voiced*c/total;for(const p of ps)if(at>=p[0]-.02)at+=p[1]-p[0];c+=len[i];
+    if(i&&/[.!?,]$/.test(w[i-1])){const near=ps.map(p=>p[1]).sort((a,b)=>Math.abs(a-at)-Math.abs(b-at))[0];if(near!=null&&Math.abs(near-at)<.6)at=near}
+    return s.t+at});
+}
+const chunk=shots.map(s=>{const w=s.text.split(' ').filter(x=>x!='...'),at=wordTimes(s,w);let out=[],cur=[];
+  w.forEach((x,i)=>{cur.push({x,a:at[i]});const nx=w[i+1];if(!nx||/[.!?,]$/.test(x)||cur.map(q=>q.x).join(' ').length+nx.length>15){out.push(cur);cur=[]}});return out});
 const O=document.getElementById('o').getContext('2d');
 window.draw=g=>{let i=shots.findLastIndex(s=>g>=s.t-(s.n?0:.06));i=Math.max(0,i);const s=shots[i];kit.all.forEach(o=>o.visible=false);kit.thermo.rotation.set(0,0,0);kit.carrier.door.rotation.y=0;kit.chunks.scale.setScalar(1);
  const n=EP.night?.includes(s.shot);hemi.intensity=n?1.15:1.9;hemi.color.set(n?0xc3cbee:0xfff4e4);sun.intensity=n?1.5:2.6;sun.color.set(n?0xd5dcff:0xfff0d8);

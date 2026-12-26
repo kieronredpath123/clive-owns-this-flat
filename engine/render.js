@@ -33,28 +33,31 @@ const frame = async (page, t, w = 1080) => Buffer.from(await page.evaluate(([t, 
   return c.toDataURL('image/jpeg', .93).split(',')[1];
 }, [t, w]), 'base64');
 
-async function part(browser, i, a, b) {
-  const page = await open(browser), file = path.join(OUT, `part${i}.mp4`);
+async function part(i, a, b) {
+  const browser = await launch(), page = await open(browser),   // one browser each: a shared one draws every part in turn
+    file = path.join(OUT, `part${i}.mp4`);
   const done = run(['-f', 'image2pipe', '-framerate', FPS, '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', file]);
   const { stdin } = run.last;
   for (let f = a; f < b; f++) if (!stdin.write(await frame(page, f / FPS))) await new Promise(r => stdin.once('drain', r));
-  stdin.end(); await done; return file;
+  stdin.end(); await done; await browser.close(); return file;
 }
 
+const launch = () => chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+
 server.listen(0, async () => {
-  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   if (mode === 'stills') {
-    const page = await open(browser);
+    const browser = await launch(), page = await open(browser);
     for (const t of times.split(',')) fs.writeFileSync(path.join(OUT, `still-${t}.jpg`), await frame(page, +t, 270));
+    await browser.close();
   } else {
     const last = JSON.parse(fs.readFileSync(path.join(OUT, 'timing.json'))).at(-1);
     const n = Math.floor((last.t + last.d + last.g) * FPS), k = Math.min(4, os.cpus().length);
-    const files = await Promise.all([...Array(k).keys()].map(i => part(browser, i, Math.floor(n * i / k), Math.floor(n * (i + 1) / k))));
+    const files = await Promise.all([...Array(k).keys()].map(i => part(i, Math.floor(n * i / k), Math.floor(n * (i + 1) / k))));
     fs.writeFileSync(path.join(OUT, 'parts.txt'), files.map(f => `file '${f}'`).join('\n'));
     await run(['-f', 'concat', '-safe', '0', '-i', path.join(OUT, 'parts.txt'), '-i', path.join(OUT, 'mix.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
       '-af', 'loudnorm=I=-14:TP=-1.5,aresample=48000', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', path.join(OUT, 'video.mp4')]);
     files.forEach(f => fs.unlinkSync(f));
     console.log(`${ep}: rendered ${n} frames`);
   }
-  await browser.close(); server.close();
+  server.close();
 });

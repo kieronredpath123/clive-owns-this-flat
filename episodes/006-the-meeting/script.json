@@ -1,0 +1,197 @@
+{
+ "title": "The meeting",
+ "card": [
+  "MY CAT JOINED",
+  "MY WORK CALL"
+ ],
+ "approved": false,
+ "caption": "he outranks me now",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "wfh",
+  "funny",
+  "animation"
+ ],
+ "highlight": [
+  "business",
+  "licence",
+  "tiny",
+  "feeding",
+  "circled",
+  "meeting",
+  "side",
+  "woke",
+  "just",
+  "his",
+  "cat",
+  "keyboard",
+  "seven",
+  "stand",
+  "update",
+  "promoted",
+  "reports",
+  "friday",
+  "no"
+ ],
+ "lines": [
+  {
+   "shot": "hook",
+   "who": "clive",
+   "text": "My tenant is running a business from my flat.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shot": "licence",
+   "who": "clive",
+   "text": "He has no licence. He has no trousers.",
+   "gap": 0.25
+  },
+  {
+   "shot": "tiny",
+   "who": "clive",
+   "text": "Every morning, he talks to nine tiny people, trapped in little boxes. Nobody is feeding them.",
+   "gap": 0.2
+  },
+  {
+   "shot": "boss1",
+   "who": "clive",
+   "text": "One of them is his boss. I know, because Dave put on a shirt. On the top half.",
+   "gap": 0.2
+  },
+  {
+   "shot": "circle",
+   "who": "dave",
+   "text": "Sounds good! Let's circle back.",
+   "gap": 0.15
+  },
+  {
+   "shot": "never",
+   "who": "clive",
+   "text": "He's never circled anything in his life.",
+   "gap": 0.2
+  },
+  {
+   "shot": "mute",
+   "who": "clive",
+   "text": "Then he talked for six whole minutes on mute. It was his best work.",
+   "gap": 0.2
+  },
+  {
+   "shot": "attend",
+   "who": "clive",
+   "text": "So I attended the meeting. I stood on the desk. And I showed them my best side.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "thud",
+     1.5
+    ]
+   ]
+  },
+  {
+   "shot": "woke",
+   "who": "clive",
+   "text": "They loved it. One of them woke up.",
+   "gap": 0.2
+  },
+  {
+   "shot": "just",
+   "who": "dave",
+   "text": "Sorry, everyone. That's just my cat.",
+   "gap": 0.3
+  },
+  {
+   "shot": "justwhat",
+   "who": "clive",
+   "text": "Just. My. Cat.",
+   "gap": 0.4,
+   "hush": true
+  },
+  {
+   "shot": "keys",
+   "who": "clive",
+   "text": "So I sat on the keyboard, to set the record straight. I wrote to everyone. It said,",
+   "gap": 0.12,
+   "fx": [
+    [
+     "scribble",
+     1.0
+    ],
+    [
+     "scribble",
+     1.3
+    ]
+   ]
+  },
+  {
+   "shot": "seven",
+   "who": "clive",
+   "text": "GGGGGG 7.",
+   "gap": 0.3,
+   "say": "Guh, guh, guh, guh. Seven.",
+   "hush": true
+  },
+  {
+   "shot": "stand",
+   "who": "clive",
+   "text": "And I stand by it.",
+   "gap": 0.25
+  },
+  {
+   "shot": "quiet",
+   "who": "clive",
+   "text": "His boss went very quiet. And then she said,",
+   "gap": 0.15
+  },
+  {
+   "shot": "boss",
+   "who": "boss",
+   "text": "Honestly, Dave? That's the clearest update we've had all week.",
+   "gap": 0.3
+  },
+  {
+   "shot": "promo",
+   "who": "clive",
+   "text": "I've been promoted. Dave now reports to me.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "ding",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "friday",
+   "who": "dave",
+   "text": "Clive, can I have Friday off?",
+   "gap": 0.4
+  },
+  {
+   "shot": "mug",
+   "who": "clive",
+   "text": "I pushed his mug off the desk.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "thud",
+     1.5
+    ]
+   ]
+  },
+  {
+   "shot": "end",
+   "who": "clive",
+   "text": "That's a no.",
+   "gap": 0.9,
+   "hush": true
+  }
+ ]
+}

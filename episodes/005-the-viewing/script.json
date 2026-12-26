@@ -1,0 +1,215 @@
+{
+ "title": "The viewing",
+ "card": [
+  "MY CAT IS",
+  "LETTING OUR FLAT"
+ ],
+ "approved": false,
+ "caption": "the interview went well until it didn’t",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "pigeon",
+  "funny",
+  "animation"
+ ],
+ "highlight": [
+  "outside",
+  "flat",
+  "grey",
+  "shoes",
+  "nodding",
+  "everything",
+  "rent",
+  "nodded",
+  "parties",
+  "dave",
+  "friday",
+  "professional",
+  "shake",
+  "stopped",
+  "windowsill",
+  "deposit",
+  "sky",
+  "stay",
+  "nine"
+ ],
+ "lines": [
+  {
+   "shot": "hook",
+   "who": "clive",
+   "text": "There is a man outside, viewing my flat.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shot": "advert",
+   "who": "clive",
+   "text": "I didn't advertise it. But I'll hear him out.",
+   "gap": 0.15
+  },
+  {
+   "shot": "grey",
+   "who": "clive",
+   "text": "He's grey. No shoes. And he keeps nodding. At everything.",
+   "gap": 0.25
+  },
+  {
+   "shot": "work",
+   "who": "clive",
+   "text": "I asked what he does for work. He looked at a crisp. So, catering.",
+   "gap": 0.2
+  },
+  {
+   "shot": "rent",
+   "who": "clive",
+   "text": "I said, the rent is four tins a week. He nodded.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "chirp",
+     2.4
+    ]
+   ]
+  },
+  {
+   "shot": "party",
+   "who": "clive",
+   "text": "I said, no parties. He nodded.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "chirp",
+     1.4
+    ]
+   ]
+  },
+  {
+   "shot": "pets",
+   "who": "clive",
+   "text": "I said, any pets? He looked at me for a very long time. Good answer.",
+   "gap": 0.25
+  },
+  {
+   "shot": "friday",
+   "who": "clive",
+   "text": "I said, the current tenant, Dave, can be out by Friday. He nodded twice.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "chirp",
+     3.3
+    ],
+    [
+     "chirp",
+     3.6
+    ]
+   ]
+  },
+  {
+   "shot": "pro",
+   "who": "clive",
+   "text": "Finally. A professional.",
+   "gap": 0.7
+  },
+  {
+   "shot": "shake",
+   "who": "clive",
+   "text": "I said, I'd love to shake your hand. And then my mouth did this.",
+   "gap": 0.1
+  },
+  {
+   "shot": "chatter",
+   "who": "clive",
+   "text": "Eh eh eh eh eh!",
+   "gap": 0.35,
+   "hush": true
+  },
+  {
+   "shot": "why",
+   "who": "clive",
+   "text": "I don't know why it does that. He stopped nodding.",
+   "gap": 0.25
+  },
+  {
+   "shot": "sill",
+   "who": "clive",
+   "text": "Then he did something on my windowsill. I won't repeat it.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "rustle",
+     1.0
+    ]
+   ]
+  },
+  {
+   "shot": "deposit",
+   "who": "clive",
+   "text": "But that is not a deposit.",
+   "gap": 0.6
+  },
+  {
+   "shot": "sky",
+   "who": "clive",
+   "text": "And he left. Through the sky. No notice. Nothing.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "rustle",
+     0.6
+    ]
+   ]
+  },
+  {
+   "shot": "stay",
+   "who": "clive",
+   "text": "So I've told Dave he can stay.",
+   "gap": 0.2
+  },
+  {
+   "shot": "where",
+   "who": "dave",
+   "text": "Stay where?",
+   "gap": 0.3
+  },
+  {
+   "shot": "close",
+   "who": "clive",
+   "text": "He has no idea how close it was.",
+   "gap": 0.8
+  },
+  {
+   "shot": "nine",
+   "who": "clive",
+   "text": "Next morning, I open the curtains. And there are nine of them.",
+   "gap": 0.6
+  },
+  {
+   "shot": "end",
+   "who": "clive",
+   "text": "All nodding.",
+   "gap": 1.0,
+   "fx": [
+    [
+     "chirp",
+     0.9
+    ],
+    [
+     "chirp",
+     1.1
+    ],
+    [
+     "chirp",
+     1.3
+    ]
+   ],
+   "hush": true
+  }
+ ]
+}

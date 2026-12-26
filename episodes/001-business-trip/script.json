@@ -1,0 +1,317 @@
+{
+ "title": "The business trip",
+ "card": [
+  "MY CAT THINKS",
+  "HE’S THE LANDLORD"
+ ],
+ "approved": false,
+ "caption": "he packed his own suitcase",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "funny",
+  "animation",
+  "vet"
+ ],
+ "highlight": [
+  "business",
+  "flag",
+  "flat",
+  "six",
+  "rent",
+  "expensive",
+  "tuesday",
+  "nothing",
+  "wrote",
+  "private",
+  "bars",
+  "security",
+  "professional",
+  "management",
+  "sang",
+  "conference",
+  "lampshade",
+  "shaking",
+  "run",
+  "no",
+  "thermometer",
+  "mouth",
+  "tuna",
+  "knew",
+  "tenancy",
+  "inspection",
+  "shoes",
+  "clive",
+  "acting",
+  "guilty"
+ ],
+ "lines": [
+  {
+   "shot": "trip",
+   "who": "clive",
+   "text": "My tenant has booked me a business trip.",
+   "gap": 0.12,
+   "fx": [
+    [
+     "pop",
+     0
+    ]
+   ]
+  },
+  {
+   "shot": "own",
+   "who": "clive",
+   "text": "About time. I own this flat. I haven't had a day off in six years.",
+   "gap": 0.15
+  },
+  {
+   "shot": "guilty",
+   "who": "clive",
+   "text": "He's been acting guilty all morning. Good. His rent is late.",
+   "gap": 0.12
+  },
+  {
+   "shot": "tuna",
+   "who": "clive",
+   "text": "First, he gave me the expensive tuna. On a Tuesday.",
+   "gap": 0.12,
+   "fx": [
+    [
+     "rustle",
+     1
+    ]
+   ]
+  },
+  {
+   "shot": "note",
+   "who": "clive",
+   "text": "I said nothing. But I wrote it down.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "pop",
+     0
+    ],
+    [
+     "scribble",
+     1.2
+    ],
+    [
+     "scribble",
+     1.55
+    ],
+    [
+     "scribble",
+     1.85
+    ]
+   ]
+  },
+  {
+   "shot": "carriage",
+   "who": "clive",
+   "text": "Then, he brought out my private carriage.",
+   "gap": 0.08,
+   "fx": [
+    [
+     "thud",
+     1.2
+    ]
+   ]
+  },
+  {
+   "shot": "bars",
+   "who": "clive",
+   "text": "Small. Grey. Bars on the window. For security, obviously.",
+   "gap": 0.1
+  },
+  {
+   "shot": "getin",
+   "who": "clive",
+   "text": "I got in by myself. Like a professional.",
+   "gap": 0.1,
+   "fx": [
+    [
+     "thud",
+     2.1
+    ],
+    [
+     "ding",
+     2.13
+    ]
+   ]
+  },
+  {
+   "shot": "goodboy",
+   "who": "dave",
+   "text": "Good boy, Clive!",
+   "gap": 0.12
+  },
+  {
+   "shot": "goodboy",
+   "who": "clive",
+   "text": "We do not speak to management like that.",
+   "gap": 0.12
+  },
+  {
+   "shot": "car",
+   "who": "clive",
+   "text": "It was a long drive. I sang the entire way.",
+   "gap": 1.25,
+   "fx": [
+    [
+     "mew",
+     1.5
+    ],
+    [
+     "mew",
+     2.15
+    ],
+    [
+     "yowl",
+     3.0
+    ]
+   ]
+  },
+  {
+   "shot": "arrive",
+   "who": "clive",
+   "text": "We arrive at the conference. And I look around.",
+   "gap": 0.12
+  },
+  {
+   "shot": "dog",
+   "who": "clive",
+   "text": "There's a dog in a lampshade.",
+   "gap": 0.06
+  },
+  {
+   "shot": "rabbit",
+   "who": "clive",
+   "text": "A rabbit, shaking.",
+   "gap": 0.06
+  },
+  {
+   "shot": "parrot",
+   "who": "clive",
+   "text": "And a parrot, who looks right at me and says",
+   "gap": 0.12
+  },
+  {
+   "shot": "parrot2",
+   "who": "parrot",
+   "text": "Run!",
+   "gap": 0.3,
+   "fx": [
+    [
+     "chirp",
+     0
+    ]
+   ],
+   "hush": true
+  },
+  {
+   "shot": "vet",
+   "who": "vet",
+   "text": "Is this Clive?",
+   "gap": 0.1,
+   "hush": true
+  },
+  {
+   "shot": "no",
+   "who": "clive",
+   "text": "I said no.",
+   "gap": 0.3,
+   "hush": true
+  },
+  {
+   "shot": "therm",
+   "who": "clive",
+   "text": "I won't discuss the meeting. But there was a thermometer. And it was not for my mouth.",
+   "gap": 0.35,
+   "fx": [
+    [
+     "rise",
+     2.1
+    ],
+    [
+     "thud",
+     3.75
+    ]
+   ]
+  },
+  {
+   "shot": "think",
+   "who": "clive",
+   "text": "Now I'm home. And I've been thinking. The tuna. The carriage. The thermometer.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "pop",
+     2.15
+    ],
+    [
+     "pop",
+     2.95
+    ],
+    [
+     "pop",
+     3.85
+    ]
+   ]
+  },
+  {
+   "shot": "knew",
+   "who": "clive",
+   "text": "He knew. He knew the whole time.",
+   "gap": 0.3
+  },
+  {
+   "shot": "review",
+   "who": "clive",
+   "text": "So I've reviewed his tenancy.",
+   "gap": 0.12,
+   "fx": [
+    [
+     "scribble",
+     0.4
+    ],
+    [
+     "scribble",
+     0.77
+    ],
+    [
+     "scribble",
+     1.15
+    ],
+    [
+     "thud",
+     1.54
+    ]
+   ]
+  },
+  {
+   "shot": "shoe",
+   "who": "clive",
+   "text": "And tonight, I'm carrying out an inspection. Of his shoes.",
+   "gap": 0.9,
+   "fx": [
+    [
+     "rustle",
+     3.3
+    ]
+   ]
+  },
+  {
+   "shot": "shoe2",
+   "who": "dave",
+   "text": "Clive? ... Clive!",
+   "gap": 0.7,
+   "fx": [
+    [
+     "mew",
+     1.1
+    ]
+   ]
+  }
+ ]
+}

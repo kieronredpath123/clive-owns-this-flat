@@ -1,0 +1,124 @@
+"""Voices, music and effects for one episode: python engine/sound.py <episode>.
+
+Reads episodes/<episode>/script.json, writes out/<episode>/mix.wav and timing.json.
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+from kokoro_onnx import Kokoro
+
+ROOT = Path(__file__).resolve().parent.parent
+MODELS = Path(os.environ.get("KOKORO_DIR", ROOT / "models"))
+SR = 24000
+# voice, speed, pitch multiplier
+CAST = {"clive": ("bm_george", 1.08, 1), "dave": ("bm_lewis", 1.12, 1), "vet": ("bf_emma", 1.05, 1),
+        "jess": ("bf_emma", 1.08, 1), "boss": ("bf_isabella", 1.0, 1), "parrot": ("bf_isabella", 1.0, 1.45),
+        "hoover": ("bm_lewis", 0.8, 0.6)}
+rng = np.random.default_rng(3)
+
+
+def speak(kokoro, line):
+    voice, speed, pitch = CAST[line["who"]]
+    a, _ = kokoro.create(line.get("say", line["text"]), voice=voice, speed=speed, lang="en-gb")
+    loud = np.where(np.abs(a) > .01)[0]
+    a = a[max(0, loud[0] - 400):loud[-1] + 1200]
+    if pitch != 1:
+        a = np.interp(np.linspace(0, len(a) - 1, int(len(a) / pitch)), np.arange(len(a)), a)
+    return a / np.abs(a).max() * .85
+
+
+def put(buf, t, x):
+    i = int(t * SR)
+    buf[i:i + len(x)] += x[:max(0, len(buf) - i)]
+
+
+def pluck(midi, d, amp):
+    t = np.arange(int(d * SR)) / SR
+    w = 2 * np.pi * 440 * 2 ** ((midi - 69) / 12) * t
+    return amp * np.exp(-t * 7) * np.minimum(1, t * 300) * (
+        np.sin(w) + .4 * np.sin(2 * w) * np.exp(-t * 9) + .15 * np.sin(3 * w) * np.exp(-t * 14))
+
+
+def tone(f0, f1, d, amp):
+    n = int(d * SR)
+    return amp * np.sin(2 * np.pi * np.cumsum(np.linspace(f0, f1, n)) / SR) * np.sqrt(np.sin(np.pi * np.linspace(0, 1, n)))
+
+
+def noise(d, amp):
+    n = int(d * SR)
+    return amp * np.convolve(rng.normal(size=n), np.ones(12) / 12, "same") * np.sin(np.pi * np.linspace(0, 1, n))
+
+
+def meow(d, f, amp):
+    p = np.linspace(0, 1, int(d * SR), endpoint=False)
+    freq = f * (.85 + .45 * np.sin(np.pi * p ** .7)) * (1 + .03 * np.sin(2 * np.pi * 7 * p * d))
+    phase = 2 * np.pi * np.cumsum(freq) / SR
+    formant = 700 + 1300 * np.sin(np.pi * p)
+    return amp * np.sin(np.pi * p) ** .6 * sum(
+        (np.exp(-((h * freq - formant) / 650) ** 2) + .12 / h) * np.sin(h * phase) for h in range(1, 9))
+
+
+FX = {"pop": lambda: tone(300, 900, .09, .3), "thud": lambda: tone(150, 60, .16, .7),
+      "ding": lambda: tone(2200, 1800, .12, .2), "chirp": lambda: tone(1500, 900, .12, .15),
+      "rise": lambda: tone(300, 1500, .6, .14), "rustle": lambda: noise(.35, .5),
+      "scribble": lambda: noise(.11, .4), "mew": lambda: meow(.6, 440, .14), "yowl": lambda: meow(1.15, 560, .34)}
+
+# original sneaky pizzicato tune: Am F Dm E
+BASS = [(45, [69, 72, 76]), (41, [69, 72, 77]), (38, [69, 74, 77]), (40, [68, 71, 76])]
+TUNE = [76, 0, 75, 76, 72, 0, 69, 0, 77, 0, 76, 77, 72, 0, 69, 0, 74, 0, 77, 76, 74, 0, 69, 0, 71, 0, 74, 72, 71, 0, 68, 0]
+
+
+def music(n, hush, bpm=104):
+    out = np.zeros(n)
+    half = 30 / bpm
+    for k in range(int((n / SR - 1.2) / half)):
+        t, step, (root, chord) = k * half, k % 8, BASS[k // 8 % 4]
+        if any(a <= t <= b for a, b in hush):
+            continue
+        if step in (0, 4):
+            put(out, t, pluck(root + (7 if step else 0), .6, .9))
+        if step in (2, 6):
+            for x in chord:
+                put(out, t, pluck(x - 12, .35, .22))
+        if TUNE[k % 32] and k // 32 % 2 == 0:
+            put(out, t, pluck(TUNE[k % 32], .4, .3))
+    return out
+
+
+def build(ep):
+    script = json.loads((ROOT / "episodes" / ep / "script.json").read_text())
+    out = ROOT / "out" / ep
+    out.mkdir(parents=True, exist_ok=True)
+    kokoro = Kokoro(str(MODELS / "kokoro-v1.0.int8.onnx"), str(MODELS / "voices-v1.0.bin"))
+    t, parts, timing, hush, cues = 0, [], [], [], []
+    for line in script["lines"]:
+        a, gap = speak(kokoro, line), line.get("gap", .12)
+        d = len(a) / SR
+        timing.append({"shot": line["shot"], "who": line["who"], "text": line["text"], "t": round(t, 3), "d": round(d, 3), "g": gap})
+        cues += [(name, t + at) for name, at in line.get("fx", [])]
+        if line.get("hush"):
+            hush.append((t - .3, t + d + gap))
+        parts += [a, np.zeros(int(gap * SR))]
+        t += d + gap
+    voice = np.concatenate(parts)
+    n = len(voice)
+    fx = np.zeros(n + SR * 2)
+    for name, at in cues:
+        put(fx, at, FX[name]())
+    level = np.convolve(np.abs(voice), np.ones(4800) / 4800, "same")
+    mix = np.tanh(1.05 * (voice + music(n, hush) * .17 * (1 - .45 * np.minimum(1, level / .06)) + fx[:n] * .8))
+    mix[-SR // 4:] *= np.linspace(1, 0, SR // 4)
+    sf.write(out / "mix.wav", mix, SR)
+    (out / "timing.json").write_text(json.dumps(timing, indent=1))
+    print(f"{ep}: {n / SR:.1f}s")
+    return n / SR
+
+
+if __name__ == "__main__":
+    for name in sys.argv[1:]:
+        if build(name) < 61:
+            print(f"WARNING {name} is under 61s: TikTok only pays for videos over a minute")

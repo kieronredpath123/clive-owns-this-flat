@@ -1,0 +1,206 @@
+{
+ "title": "The subletter",
+ "card": [
+  "MY CAT FOUND",
+  "MY GIRLFRIEND"
+ ],
+ "approved": false,
+ "caption": "she's not on the paperwork",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "girlfriend",
+  "funny",
+  "animation"
+ ],
+ "highlight": [
+  "woman",
+  "informed",
+  "march",
+  "winter",
+  "toothbrush",
+  "tenancy",
+  "his",
+  "deposit",
+  "bed",
+  "eleven",
+  "tin",
+  "breakfast",
+  "two",
+  "stay",
+  "dave",
+  "grass"
+ ],
+ "lines": [
+  {
+   "shot": "hook",
+   "who": "clive",
+   "text": "There is a woman living in my flat.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shot": "informed",
+   "who": "clive",
+   "text": "I was not informed.",
+   "gap": 0.25
+  },
+  {
+   "shot": "guests",
+   "who": "clive",
+   "text": "Guests may stay for one night. It has been two hundred and sixty.",
+   "gap": 0.2
+  },
+  {
+   "shot": "march",
+   "who": "clive",
+   "text": "She came for dinner in March. It is now winter.",
+   "gap": 0.15
+  },
+  {
+   "shot": "brush",
+   "who": "clive",
+   "text": "She has a toothbrush here. That's a tenancy.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "ding",
+     0.4
+    ]
+   ]
+  },
+  {
+   "shot": "candle",
+   "who": "clive",
+   "text": "She brought a candle. It smells like a holiday nobody took me on.",
+   "gap": 0.2
+  },
+  {
+   "shot": "meet",
+   "who": "jess",
+   "text": "Aww! Is this your cat?",
+   "gap": 0.2
+  },
+  {
+   "shot": "his",
+   "who": "clive",
+   "text": "His cat. His.",
+   "gap": 0.35,
+   "hush": true
+  },
+  {
+   "shot": "deposit",
+   "who": "clive",
+   "text": "So I asked her for a deposit. She scratched my chin.",
+   "gap": 0.15
+  },
+  {
+   "shot": "strong",
+   "who": "clive",
+   "text": "I'm not going to lie. It was a very strong application.",
+   "gap": 0.2
+  },
+  {
+   "shot": "refs",
+   "who": "clive",
+   "text": "I asked for references. She opened some cheese. They checked out.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "rustle",
+     1.6
+    ]
+   ]
+  },
+  {
+   "shot": "bed",
+   "who": "clive",
+   "text": "But rules are rules. So I took her side of the bed. And his.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "thud",
+     2.6
+    ]
+   ]
+  },
+  {
+   "shot": "move",
+   "who": "dave",
+   "text": "Clive. Move.",
+   "gap": 0.15
+  },
+  {
+   "shot": "eleven",
+   "who": "clive",
+   "text": "Dave now sleeps on eleven centimetres. He should have read the contract.",
+   "gap": 0.2
+  },
+  {
+   "shot": "noise",
+   "who": "clive",
+   "text": "Then, this morning, I hear a tin. The good tin.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "ding",
+     1.6
+    ]
+   ]
+  },
+  {
+   "shot": "look",
+   "who": "clive",
+   "text": "She looks at me. She looks at the door. And she whispers,",
+   "gap": 0.12
+  },
+  {
+   "shot": "whisper",
+   "who": "jess",
+   "text": "Don't tell Dave you've had breakfast.",
+   "gap": 0.4,
+   "hush": true
+  },
+  {
+   "shot": "two",
+   "who": "clive",
+   "text": "Two breakfasts.",
+   "gap": 0.35
+  },
+  {
+   "shot": "decide",
+   "who": "clive",
+   "text": "I've seen enough. I've made my decision. She can stay.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "thud",
+     2.4
+    ]
+   ]
+  },
+  {
+   "shot": "rolling",
+   "who": "clive",
+   "text": "Dave's on a rolling contract.",
+   "gap": 0.3
+  },
+  {
+   "shot": "dave",
+   "who": "dave",
+   "text": "Clive! Breakfast!",
+   "gap": 0.25
+  },
+  {
+   "shot": "grass",
+   "who": "clive",
+   "text": "I said nothing. I'm a landlord. Not a grass.",
+   "gap": 0.7
+  }
+ ]
+}

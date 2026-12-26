@@ -1,0 +1,69 @@
+name: episode
+# By hand: renders the episode you name and keeps the MP4 as an artifact. Never posts.
+# Daily: renders and posts the next approved episode, but only once POSTING_ENABLED is "true".
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder to render, e.g. 001-business-trip"
+        required: true
+  schedule:
+    - cron: "10 17 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: episode
+  cancel-in-progress: false
+jobs:
+  episode:
+    if: github.event_name == 'workflow_dispatch' || vars.POSTING_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ASKED: ${{ inputs.episode }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Choose the episode
+        id: pick
+        run: |
+          ep="${ASKED:-$(python engine/post.py next)}"
+          case "$ep" in *[!a-z0-9-]*) echo "bad episode name"; exit 1;; esac
+          echo "ep=$ep" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v5
+        if: steps.pick.outputs.ep != ''
+        with: { node-version: 22, cache: npm }
+      - uses: actions/cache@v4
+        if: steps.pick.outputs.ep != ''
+        with: { path: models, key: kokoro-v1.0-int8 }
+      - name: Render
+        if: steps.pick.outputs.ep != ''
+        env: { EP: "${{ steps.pick.outputs.ep }}" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm ci && npx playwright install --with-deps chromium
+          mkdir -p models && cd models
+          for f in kokoro-v1.0.int8.onnx voices-v1.0.bin; do
+            [ -f $f ] || curl -sSfLO "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f"
+          done
+          cd .. && python engine/sound.py "$EP" && node engine/render.js "$EP"
+      - uses: actions/upload-artifact@v5
+        if: steps.pick.outputs.ep != ''
+        with: { name: "${{ steps.pick.outputs.ep }}", path: "out/*/video.mp4", retention-days: 14 }
+      - name: Post
+        if: github.event_name == 'schedule' && steps.pick.outputs.ep != ''
+        env:
+          EP: ${{ steps.pick.outputs.ep }}
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER }}
+        run: python engine/post.py send "$EP"
+      - name: Save the post log
+        if: always() && github.event_name == 'schedule' && steps.pick.outputs.ep != ''
+        run: |
+          [ -f posted.json ] || exit 0
+          git config user.name clive-bot
+          git config user.email clive-bot@users.noreply.github.com
+          git add posted.json && git diff --cached --quiet && exit 0
+          git commit -m "posted: ${{ steps.pick.outputs.ep }}" && git pull --rebase && git push

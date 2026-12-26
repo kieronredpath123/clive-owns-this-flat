@@ -1,0 +1,211 @@
+{
+ "title": "The closed door",
+ "card": [
+  "MY CAT HATES",
+  "CLOSED DOORS"
+ ],
+ "approved": false,
+ "caption": "it is clause one apparently",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "catowner",
+  "funny",
+  "animation"
+ ],
+ "highlight": [
+  "door",
+  "flat",
+  "clause",
+  "knocked",
+  "nine",
+  "water",
+  "purpose",
+  "hostage",
+  "arm",
+  "negotiate",
+  "landlord",
+  "shake",
+  "voice",
+  "postman",
+  "dripping",
+  "ashamed",
+  "left",
+  "want",
+  "option",
+  "freezing"
+ ],
+ "lines": [
+  {
+   "shot": "hook",
+   "who": "clive",
+   "text": "This morning, my tenant closed a door.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "thud",
+     1.4
+    ]
+   ]
+  },
+  {
+   "shot": "flat",
+   "who": "clive",
+   "text": "In my flat. With me on the other side of it.",
+   "gap": 0.2
+  },
+  {
+   "shot": "clause",
+   "who": "clive",
+   "text": "There are no closed doors in this tenancy. It's clause one.",
+   "gap": 0.15
+  },
+  {
+   "shot": "signed",
+   "who": "clive",
+   "text": "He agreed to it. I was sitting on his face at the time.",
+   "gap": 0.2
+  },
+  {
+   "shot": "knock",
+   "who": "clive",
+   "text": "So I knocked. Politely. For nine minutes.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "thud",
+     0.5
+    ],
+    [
+     "thud",
+     0.75
+    ],
+    [
+     "thud",
+     1.0
+    ]
+   ]
+  },
+  {
+   "shot": "bath",
+   "who": "dave",
+   "text": "Clive, I'm in the bath!",
+   "gap": 0.25
+  },
+  {
+   "shot": "water",
+   "who": "clive",
+   "text": "He's in water. On purpose. I assumed it was a hostage situation.",
+   "gap": 0.15
+  },
+  {
+   "shot": "singing",
+   "who": "clive",
+   "text": "And he was singing. They always make them sing.",
+   "gap": 0.2
+  },
+  {
+   "shot": "arm",
+   "who": "clive",
+   "text": "So I put one arm under the door. To negotiate.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "rustle",
+     0.8
+    ]
+   ]
+  },
+  {
+   "shot": "hand",
+   "who": "dave",
+   "text": "Hello, little hand!",
+   "gap": 0.2
+  },
+  {
+   "shot": "shake",
+   "who": "clive",
+   "text": "That is a landlord's hand. You shake it.",
+   "gap": 0.2
+  },
+  {
+   "shot": "voice",
+   "who": "clive",
+   "text": "He didn't. So I used the voice. The big one.",
+   "gap": 1.3,
+   "fx": [
+    [
+     "yowl",
+     2.9
+    ]
+   ]
+  },
+  {
+   "shot": "postman",
+   "who": "clive",
+   "text": "Next door came out. The postman came back.",
+   "gap": 0.2
+  },
+  {
+   "shot": "prayer",
+   "who": "clive",
+   "text": "A woman on the third floor said a prayer.",
+   "gap": 0.25
+  },
+  {
+   "shot": "open",
+   "who": "clive",
+   "text": "And finally, he opens it. Dripping. Ashamed.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "ding",
+     0.9
+    ]
+   ]
+  },
+  {
+   "shot": "comein",
+   "who": "dave",
+   "text": "Fine! Come in, then.",
+   "gap": 0.3
+  },
+  {
+   "shot": "looks",
+   "who": "clive",
+   "text": "I looked at the bathroom. I looked at him.",
+   "gap": 0.5
+  },
+  {
+   "shot": "coconut",
+   "who": "clive",
+   "text": "It was wet in there. It smelled of coconut.",
+   "gap": 0.3
+  },
+  {
+   "shot": "left",
+   "who": "clive",
+   "text": "And I left.",
+   "gap": 0.8,
+   "hush": true
+  },
+  {
+   "shot": "option",
+   "who": "clive",
+   "text": "I didn't want to go in. I wanted the option.",
+   "gap": 0.35
+  },
+  {
+   "shot": "freeze",
+   "who": "dave",
+   "text": "Clive, it's freezing! Can you at least shut the door?",
+   "gap": 0.3
+  },
+  {
+   "shot": "end",
+   "who": "clive",
+   "text": "Clause one, Dave.",
+   "gap": 0.8
+  }
+ ]
+}

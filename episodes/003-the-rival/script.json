@@ -1,0 +1,204 @@
+{
+ "title": "The rival",
+ "card": [
+  "MY CAT VS",
+  "THE HOOVER"
+ ],
+ "approved": false,
+ "caption": "he's been preparing for this all week",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "hoover",
+  "funny",
+  "animation"
+ ],
+ "highlight": [
+  "landlord",
+  "cupboard",
+  "screams",
+  "job",
+  "sock",
+  "fur",
+  "sofa",
+  "who",
+  "bed",
+  "strategy",
+  "hours",
+  "silence",
+  "unplugged",
+  "nothing",
+  "sat",
+  "everyone",
+  "won",
+  "mine",
+  "baby"
+ ],
+ "lines": [
+  {
+   "shot": "hook",
+   "who": "clive",
+   "text": "There is another landlord in this building.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shot": "cupboard",
+   "who": "clive",
+   "text": "He lives in the cupboard. He has never paid for anything.",
+   "gap": 0.15
+  },
+  {
+   "shot": "leg",
+   "who": "clive",
+   "text": "He has one leg and no face. And people just trust him.",
+   "gap": 0.2
+  },
+  {
+   "shot": "scream",
+   "who": "clive",
+   "text": "Once a week, Dave lets him out. And he screams.",
+   "gap": 0.6,
+   "fx": [
+    [
+     "yowl",
+     2.6
+    ]
+   ]
+  },
+  {
+   "shot": "rooms",
+   "who": "clive",
+   "text": "He goes room to room, inspecting everything. That is my job.",
+   "gap": 0.15
+  },
+  {
+   "shot": "knock",
+   "who": "clive",
+   "text": "He doesn't knock. He doesn't take notes. He just barges in, neck first.",
+   "gap": 0.2
+  },
+  {
+   "shot": "sock",
+   "who": "clive",
+   "text": "Last week, he ate a sock. No warning. No trial.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "rustle",
+     0.9
+    ]
+   ]
+  },
+  {
+   "shot": "fur",
+   "who": "clive",
+   "text": "Then he took my fur. My own fur. Off my own sofa.",
+   "gap": 0.2
+  },
+  {
+   "shot": "who",
+   "who": "clive",
+   "text": "I said, do you know who I am? And he said,",
+   "gap": 0.12
+  },
+  {
+   "shot": "vroom",
+   "who": "hoover",
+   "text": "Vroooom.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "thud",
+     0.0
+    ]
+   ],
+   "hush": true
+  },
+  {
+   "shot": "bed",
+   "who": "clive",
+   "text": "So I did what any leader would do. I went under the bed. For strategy.",
+   "gap": 0.2
+  },
+  {
+   "shot": "hours",
+   "who": "clive",
+   "text": "Four hours of strategy.",
+   "gap": 0.4
+  },
+  {
+   "shot": "biscuit",
+   "who": "clive",
+   "text": "I found a biscuit down there. So it wasn't a total loss.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "ding",
+     0.6
+    ]
+   ]
+  },
+  {
+   "shot": "silence",
+   "who": "clive",
+   "text": "Then, silence. Dave leaves him in the hallway. Alone. Unplugged.",
+   "gap": 0.25
+  },
+  {
+   "shot": "walk",
+   "who": "clive",
+   "text": "I walk up, slowly. I look him right in the eye.",
+   "gap": 0.3
+  },
+  {
+   "shot": "nothing",
+   "who": "clive",
+   "text": "He's got nothing to say now.",
+   "gap": 0.3,
+   "hush": true
+  },
+  {
+   "shot": "sat",
+   "who": "clive",
+   "text": "So I sat on him. In front of everyone.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "thud",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shot": "won",
+   "who": "clive",
+   "text": "It's over. I won. The building is mine.",
+   "gap": 0.35
+  },
+  {
+   "shot": "dave",
+   "who": "dave",
+   "text": "Clive, look! I got us one of those little robot ones!",
+   "gap": 0.5,
+   "fx": [
+    [
+     "chirp",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "baby",
+   "who": "clive",
+   "text": "He's had a baby.",
+   "gap": 0.9,
+   "hush": true
+  }
+ ]
+}

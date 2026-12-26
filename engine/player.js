@@ -1,0 +1,21 @@
+// Plays one episode: ?ep=<folder>. draw(seconds) paints a frame, captions included.
+import {R,S,cam,hemi,sun,kit,view} from './stage.js';
+const id=new URLSearchParams(location.search).get('ep');
+const SC=await(await fetch(`/episodes/${id}/script.json`)).json();
+const EV=await(await fetch(`/out/${id}/timing.json`)).json();
+const EP=await import(`/episodes/${id}/shots.js`);
+const SH=EP.default(kit);
+// ---------- timeline
+const shots=[];EV.forEach((e,i)=>{const end=i+1<EV.length?EV[i+1].t:e.t+e.d+e.g;const n=i&&EV[i-1].shot==e.shot?1:0;shots.push({...e,end,n})});
+window.DUR=shots.at(-1).end;
+const HL=new Set((SC.highlight??[]).map(w=>w.toUpperCase()));
+const chunk=shots.map(s=>{const w=(s.text).split(' ').filter(x=>x!='...'),wt=w.map(x=>x.length+2+(/[.!?]$/.test(x)?5:/,$/.test(x)?3:0)),tot=wt.reduce((a,b)=>a+b,0)-(/[.!?]$/.test(w.at(-1))?5:0);let c=0,out=[],cur=[];w.forEach((x,i)=>{const a=s.t+s.d*c/tot;c+=wt[i];cur.push({x,a});const nx=w[i+1];if(!nx||/[.!?,]$/.test(x)||cur.map(q=>q.x).join(' ').length+nx.length>15){out.push(cur);cur=[]}});return out});
+const O=document.getElementById('o').getContext('2d');
+window.draw=g=>{let i=shots.findLastIndex(s=>g>=s.t-(s.n?0:.06));i=Math.max(0,i);const s=shots[i];kit.all.forEach(o=>o.visible=false);kit.thermo.rotation.set(0,0,0);kit.carrier.door.rotation.y=0;kit.chunks.scale.setScalar(1);
+ const n=EP.night?.includes(s.shot);hemi.intensity=n?1.15:1.9;hemi.color.set(n?0xc3cbee:0xfff4e4);sun.intensity=n?1.5:2.6;sun.color.set(n?0xd5dcff:0xfff0d8);
+ const t=Math.max(0,g-s.t);S.background=new kit.T.Color(0x2a3042);view.wide=EP.wide?.[s.shot]??0;SH[s.shot](t,t/(s.end-s.t),g,s.n);R.render(S,cam);O.drawImage(R.domElement,0,0);
+ // captions
+ const ch=chunk[i];let c=ch.findLast(c=>g>=c[0].a);if(c&&g<s.t+s.d+.35){const who=s.who!='clive';let fs=who?104:92;O.font=`900 ${fs}px ${kit.F}`;O.lineJoin='round';const W=c.map(w=>w.x.toUpperCase()),sp=26,ws=W.map(w=>O.measureText(w).width),tw=ws.reduce((a,b)=>a+b,0)+sp*(W.length-1),k=Math.min(1,960/tw)*(1+.12*(1-kit.ez((g-c[0].a)/.12)));O.save();O.translate(540,1330);O.scale(k,k);let x=-tw/2;W.forEach((w,j)=>{const on=HL.has(w.replace(/[^A-Z0-9']/g,''));O.strokeStyle='#1b2030';O.lineWidth=26;O.strokeText(w,x,0);O.fillStyle=who?'#8fe3ff':on?'#ff8f7d':'#fff';O.fillText(w,x,0);x+=ws[j]+sp});O.restore()}
+ if(g<2.3){O.font=`900 66px ${kit.F}`;O.textAlign='center';O.fillStyle='#fffaf0';O.beginPath();O.roundRect(130,250,820,190,36);O.fill();O.fillStyle='#1b2030';O.fillText(SC.card[0],540,330);O.fillStyle='#c92f45';O.fillText(SC.card[1],540,405);O.textAlign='left'}
+};
+window.ready=1;

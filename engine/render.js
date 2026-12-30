@@ -47,7 +47,7 @@ const launch = () => chromium.launch({ args: ['--use-gl=angle', '--use-angle=swi
 server.listen(0, async () => {
   if (mode === 'stills') {
     const browser = await launch(), page = await open(browser);
-    for (const t of times.split(',')) fs.writeFileSync(path.join(OUT, `still-${t}.jpg`), await frame(page, +t, 270));
+    for (const t of times.split(',')) fs.writeFileSync(path.join(OUT, `still-${t}.jpg`), await frame(page, +t, +(process.env.W || 270)));
     await browser.close();
   } else {
     const last = JSON.parse(fs.readFileSync(path.join(OUT, 'timing.json'))).at(-1);

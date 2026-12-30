@@ -81,6 +81,8 @@ def send(ep):
                                          + " ".join("#" + h for h in s["hashtags"])),
                  ("containsSyntheticMedia", "true"), ("selfDeclaredMadeForKids", "false")]
         data += [("tags[]", h) for h in s["hashtags"]]
+        if os.environ.get("YOUTUBE_AT") and not re.fullmatch(r"[0-2]\d:[0-5]\d", os.environ["YOUTUBE_AT"]):
+            sys.exit("YOUTUBE_AT must look like 18:00")
         if os.environ.get("YOUTUBE_AT"):   # e.g. 17:30 (UTC) today: uploads now, YouTube makes it public then
             data.append(("youtube_publish_at", f"{datetime.now(timezone.utc):%Y-%m-%d}T{os.environ['YOUTUBE_AT']}:00Z"))
     if "instagram" in platforms:

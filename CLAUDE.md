@@ -31,7 +31,7 @@ Saga (Kieron, 30 Dec 2026), from `008-reggie` on: Dave brings home Reggie from t
 - `engine/sound.py <id>`: mixes voices, music and effects, and sets the timing. `engine/render.js <id>`: the video, or
   `engine/render.js <id> stills 1,5,20` for check frames. Always look at stills of every shot before a full render.
 - GitHub renders slowly (over 20 minutes), so push the finished `video.mp4` as the only file on a branch `renders/<id>` and the workflow posts that one.
-- Workflow `episode`: run by hand to render; tick `post` to post it too; its daily runs post the next approved episode: YouTube uploads at 09:20 UTC and goes public at 17:30, TikTok goes at 17:10 UTC.
+- Workflow `episode`: run by hand to render; tick `post` to post it too; its daily runs post the next approved episode: YouTube uploads at 09:20 UTC and goes public at 18:00, TikTok goes at about 18:00 UTC (times chosen 30 Dec 2026 from published studies and FinShorts' own numbers; review once Clive has two weeks of his own).
 
 ## Setup
 `npm ci`, `pip install -r requirements.txt`, ffmpeg. To record voices as well: `requirements-voices.txt`.

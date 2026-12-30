@@ -11,9 +11,15 @@ on:
         description: "Also post it (only works on approved episodes)"
         type: boolean
         default: false
+      only:
+        description: "Post to just this platform (tiktok or youtube); empty = all that are left"
+        default: ""
+      youtube_at:
+        description: "Upload to YouTube now but make it public at this UTC time today, e.g. 18:00"
+        default: ""
   schedule:
-    - cron: "20 9 * * *"    # YouTube: uploaded in the morning, because Upload-Post's shared YouTube limit runs out later on; public at 17:30 UTC
-    - cron: "10 17 * * *"   # everything that is still to post
+    - cron: "20 9 * * *"    # YouTube: uploaded in the morning, because Upload-Post's shared YouTube limit runs out later on; public at 18:00 UTC
+    - cron: "45 17 * * *"   # everything that is still to post (TikTok), aimed at 18:00; GitHub often starts a few minutes late
 permissions:
   contents: write
 concurrency:
@@ -27,8 +33,8 @@ jobs:
     env:
       ASKED: ${{ inputs.episode }}
       PLATFORMS: ${{ vars.PLATFORMS }}
-      ONLY: ${{ github.event.schedule == '20 9 * * *' && 'youtube' || '' }}
-      YOUTUBE_AT: ${{ github.event.schedule == '20 9 * * *' && '17:30' || '' }}
+      ONLY: ${{ inputs.only || (github.event.schedule == '20 9 * * *' && 'youtube') || '' }}
+      YOUTUBE_AT: ${{ inputs.youtube_at || (github.event.schedule == '20 9 * * *' && '18:00') || '' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

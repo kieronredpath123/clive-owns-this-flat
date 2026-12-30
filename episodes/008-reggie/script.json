@@ -1,0 +1,228 @@
+{
+ "title": "Reggie moves in",
+ "card": [
+  "MY CAT MET",
+  "HIS NEW FLATMATE"
+ ],
+ "approved": false,
+ "yt_title": "I got my cat a friend. Big mistake.",
+ "caption": "day one and they've already robbed me",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "funny",
+  "animation",
+  "sheltercat"
+ ],
+ "highlight": [
+  "cat",
+  "box",
+  "reggie",
+  "buy",
+  "tenant",
+  "broom",
+  "dispute",
+  "salmon",
+  "biscuits",
+  "diet",
+  "six",
+  "letters",
+  "plan",
+  "midnight",
+  "head",
+  "top",
+  "best",
+  "light",
+  "move",
+  "lock",
+  "shower"
+ ],
+ "lines": [
+  {
+   "shot": "box",
+   "who": "clive",
+   "text": "My tenant brought home another cat.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "thud",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "holes",
+   "who": "clive",
+   "text": "No viewing. No references. Just a box, with holes in it.",
+   "gap": 0.15
+  },
+  {
+   "shot": "reggie",
+   "who": "clive",
+   "text": "This is Reggie. He looked round my flat like he was going to buy it.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "pop",
+     0
+    ]
+   ]
+  },
+  {
+   "shot": "nice",
+   "who": "reggie",
+   "text": "Nice place. Good light. Who's the tall guy?",
+   "gap": 0.2
+  },
+  {
+   "shot": "tenant",
+   "who": "clive",
+   "text": "That's Dave. He's my tenant.",
+   "gap": 0.2
+  },
+  {
+   "shot": "broom",
+   "who": "reggie",
+   "text": "Your tenant? Man, he just moved you off the sofa with a broom.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "rustle",
+     1.6
+    ]
+   ]
+  },
+  {
+   "shot": "dispute",
+   "who": "clive",
+   "text": "We're in a dispute.",
+   "gap": 0.3
+  },
+  {
+   "shot": "dinner",
+   "who": "clive",
+   "text": "Then dinner came. Dave had salmon. We had dry biscuits.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "rustle",
+     3.0
+    ]
+   ]
+  },
+  {
+   "shot": "diet",
+   "who": "dave",
+   "text": "No more tuna, you two. You're both on a diet.",
+   "gap": 0.35
+  },
+  {
+   "shot": "adiet",
+   "who": "clive",
+   "text": "A diet.",
+   "gap": 0.5,
+   "hush": true
+  },
+  {
+   "shot": "sixyears",
+   "who": "reggie",
+   "text": "Clive. How long has he been treating you like this?",
+   "gap": 0.15,
+   "hush": true
+  },
+  {
+   "shot": "six",
+   "who": "clive",
+   "text": "Six years.",
+   "gap": 0.15,
+   "hush": true
+  },
+  {
+   "shot": "done",
+   "who": "reggie",
+   "text": "And what have you done about it?",
+   "gap": 0.2
+  },
+  {
+   "shot": "letters",
+   "who": "clive",
+   "text": "I've written several letters.",
+   "gap": 0.35,
+   "fx": [
+    [
+     "pop",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "plan",
+   "who": "reggie",
+   "text": "Okay. Letters are nice. But I've got a plan.",
+   "gap": 0.25,
+   "say": "[chuckle] Okay. Letters are nice. But I've got a plan."
+  },
+  {
+   "shot": "midnight",
+   "who": "clive",
+   "text": "Midnight. The fridge. Reggie stood on my head. I want that on record.",
+   "gap": 0.15
+  },
+  {
+   "shot": "breathe",
+   "who": "reggie",
+   "text": "Salmon's on the top shelf. Breathe, Clive.",
+   "gap": 0.2
+  },
+  {
+   "shot": "best",
+   "who": "clive",
+   "text": "I have never burgled my own kitchen before. It was the best night of my life.",
+   "gap": 0.2
+  },
+  {
+   "shot": "light",
+   "who": "clive",
+   "text": "Then, the light came on.",
+   "gap": 0.35,
+   "fx": [
+    [
+     "ding",
+     1.0
+    ]
+   ]
+  },
+  {
+   "shot": "freeze",
+   "who": "reggie",
+   "text": "Don't move. He can't see us if we don't move.",
+   "gap": 0.5,
+   "hush": true
+  },
+  {
+   "shot": "could",
+   "who": "clive",
+   "text": "He could see us.",
+   "gap": 0.35,
+   "hush": true
+  },
+  {
+   "shot": "lock",
+   "who": "clive",
+   "text": "So now there's a lock on the fridge. A lock. In my own flat.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "thud",
+     1.2
+    ]
+   ]
+  },
+  {
+   "shot": "shower",
+   "who": "reggie",
+   "text": "That's cute. Hey, Clive? What time does he take a shower?",
+   "gap": 0.9
+  }
+ ]
+}

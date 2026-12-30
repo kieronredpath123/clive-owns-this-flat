@@ -47,7 +47,8 @@ def send(ep):
     s = script(ep)
     if s.get("approved") is not True:
         sys.exit(f"{ep} is not approved")
-    if ep in posted():
+    before = posted().get(ep)
+    if before and not before.get("errors"):   # submitted with no known failure counts as posted
         sys.exit(f"{ep} was already posted")
     user = os.environ.get("UPLOAD_POST_USER", "").strip()
     if user.lower() in ("", "default"):   # "default" is FinShorts' profile on the same Upload-Post account
@@ -56,6 +57,11 @@ def send(ep):
     platforms = [p.strip() for p in (os.environ.get("PLATFORMS") or "tiktok,youtube").split(",") if p.strip()]
     if not platforms or set(platforms) - {"tiktok", "youtube", "instagram"}:
         sys.exit(f"PLATFORMS must be from tiktok, youtube, instagram, not {platforms}")
+    if before:   # second try: only where it failed
+        platforms = [p for p in before["errors"] if p in platforms]
+        if not platforms:
+            sys.exit(f"{ep}: nothing left to post")
+    old_urls = (before or {}).get("urls", {})
     data = [("user", user), *[("platform[]", p) for p in platforms],
             ("title", s["caption"] + " " + " ".join("#" + h for h in s["hashtags"])),
             ("privacy_level", "PUBLIC_TO_EVERYONE"), ("is_aigc", "true"),
@@ -70,7 +76,7 @@ def send(ep):
     if "instagram" in platforms:
         data += [("media_type", "REELS"), ("is_ai_generated", "true"), ("thumb_offset", "1000")]
     with open(ROOT / "out" / ep / "video.mp4", "rb") as f:
-        r = requests.post(f"{API}/upload", headers={**headers, "Idempotency-Key": f"clive-{ep}"}, data=data,
+        r = requests.post(f"{API}/upload", headers={**headers, "Idempotency-Key": f"clive-{ep}-{'-'.join(platforms)}-{(before or {}).get('request_id', 'first')}"}, data=data,
                           files={"video": (f"{ep}.mp4", f, "video/mp4")}, timeout=600)
     if r.status_code >= 400:
         try:
@@ -81,7 +87,7 @@ def send(ep):
         sys.exit(f"Upload-Post refused {ep}: HTTP {r.status_code} {re.sub(r'[^ ]+@[^ ]+', '[email]', why)[:300]}")
     req = r.json().get("request_id")
     # recorded before waiting, so a timeout can never lead to a second post
-    record(ep, status="submitted", platforms=platforms, request_id=req)
+    record(ep, status="submitted", platforms=platforms, request_id=req, urls=old_urls)
     for _ in range(40):
         time.sleep(15)
         body = requests.get(f"{API}/uploadposts/status", headers=headers, params={"request_id": req}, timeout=30).json()
@@ -90,7 +96,7 @@ def send(ep):
             ok = [p for p in platforms if results.get(p, {}).get("success")]
             status = "posted" if ok == platforms else "partly posted" if ok else "failed"
             record(ep, status=status, platforms=platforms, request_id=req,
-                   urls={p: results[p].get("post_url") for p in ok},
+                   urls={**old_urls, **{p: results[p].get("post_url") for p in ok}},
                    errors={p: results.get(p, {}).get("error_message") or "no result" for p in platforms if p not in ok})
             print(ep, status, "" if ok == platforms else posted()[ep]["errors"])
             return 0 if ok == platforms else 1

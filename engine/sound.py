@@ -109,6 +109,51 @@ def music(n, hush, bpm=104):
     return out
 
 
+# how loud each room is; voices sit near 0.16, so these stay well under them but are still heard on a phone
+LOUD = {"flat": .016, "kitchen": .02, "bath": .028, "night": .018, "road": .025}
+
+
+def lowpass(x, k):
+    return np.convolve(x, np.ones(k) / k, "same")
+
+
+def room(name, n):
+    """Background sound that never stops (Kieron: every video needs it). One per place, picked by `rooms` in script.json."""
+    t = np.arange(n) / SR
+    air = lowpass(rng.normal(size=n), 60) * 1.1 * (1 + .25 * np.sin(2 * np.pi * .13 * t))   # soft room air
+    out = air.copy()
+    if name == "flat":      # a clock ticking on the wall
+        for k in range(int(n / SR)):
+            put(out, k + .2, tone(2600 if k % 2 else 2100, 1500, .03, 1.6))
+    elif name == "kitchen":  # fridge hum
+        out += .5 * np.sin(2 * np.pi * 50 * t) + .3 * np.sin(2 * np.pi * 100 * t) * (1 + .2 * np.sin(2 * np.pi * .4 * t)) + .2 * np.sin(2 * np.pi * 200 * t) + .1 * np.sin(2 * np.pi * 300 * t)
+    elif name == "bath":     # shower running, drips
+        w = rng.normal(size=n)
+        out += (w - lowpass(w, 6)) * .45 * (1 + .15 * np.sin(2 * np.pi * .7 * t)) + lowpass(w, 4) * .35
+        for at in np.arange(.5, n / SR - .3, .83):
+            put(out, at + rng.uniform(0, .3), tone(1900, 1100, .05, .5))
+    elif name == "night":    # crickets outside, fridge far off
+        out += .35 * np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 31 * t) > .2) * (np.sin(2 * np.pi * .9 * t) > -.2) + .2 * np.sin(2 * np.pi * 50 * t)
+    elif name == "road":     # car and street rumble
+        out += lowpass(rng.normal(size=n), 400) * 9 + .35 * np.sin(2 * np.pi * 82 * t + 2 * np.sin(2 * np.pi * .3 * t))
+    else:
+        sys.exit(f"no such room: {name}")
+    return out * LOUD[name] / np.sqrt(np.mean(out ** 2))
+
+
+def bed(script, timing, n):
+    """Cross-fade between the rooms the shots are in."""
+    rooms, out, edge = script.get("rooms", {}), np.zeros(n), SR // 4
+    names = [rooms.get(x["shot"], script.get("room", "flat")) for x in timing]
+    for name in set(names):
+        on = np.zeros(n)
+        for x, y in zip(timing, names):
+            if y == name:
+                on[int(x["t"] * SR):int((x["t"] + x["d"] + x["g"]) * SR) + 1] = 1
+        out += room(name, n) * np.sqrt(lowpass(on, edge))
+    return out
+
+
 def build(ep):
     script = json.loads((ROOT / "episodes" / ep / "script.json").read_text())
     out = ROOT / "out" / ep
@@ -130,7 +175,7 @@ def build(ep):
     for name, at in cues:
         put(fx, at, FX[name]())
     level = np.convolve(np.abs(voice), np.ones(4800) / 4800, "same")
-    mix = np.tanh(1.05 * (voice + music(n, hush) * .17 * (1 - .45 * np.minimum(1, level / .06)) + fx[:n] * .8))
+    mix = np.tanh(1.05 * (voice + music(n, hush) * .2 * (1 - .4 * np.minimum(1, level / .06)) + bed(script, timing, n) + fx[:n] * .8))
     mix[-SR // 4:] *= np.linspace(1, 0, SR // 4)
     sf.write(out / "mix.wav", mix, SR)
     (out / "timing.json").write_text(json.dumps(timing, indent=1))

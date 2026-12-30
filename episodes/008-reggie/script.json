@@ -38,6 +38,22 @@
   "shower"
  ],
  "date": "2026-12-31",
+ "rooms": {
+  "dinner": "kitchen",
+  "diet": "kitchen",
+  "adiet": "kitchen",
+  "sixyears": "kitchen",
+  "six": "kitchen",
+  "done": "kitchen",
+  "lock": "kitchen",
+  "midnight": "night",
+  "breathe": "night",
+  "best": "night",
+  "light": "night",
+  "freeze": "night",
+  "could": "night",
+  "shower": "bath"
+ },
  "lines": [
   {
    "shot": "box",

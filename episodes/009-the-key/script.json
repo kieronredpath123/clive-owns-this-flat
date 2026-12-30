@@ -40,6 +40,26 @@
   "phone"
  ],
  "date": "2027-01-01",
+ "rooms": {
+  "hook": "kitchen",
+  "tap": "kitchen",
+  "enjoy": "kitchen",
+  "nosalmon": "kitchen",
+  "justnote": "kitchen",
+  "personal": "kitchen",
+  "trousers": "bath",
+  "shower": "bath",
+  "sing": "bath",
+  "wentin": "bath",
+  "jungle": "bath",
+  "found": "bath",
+  "stopped": "bath",
+  "daveq": "bath",
+  "notmove": "bath",
+  "why": "bath",
+  "could": "bath",
+  "cold": "bath"
+ },
  "lines": [
   {
    "shot": "hook",

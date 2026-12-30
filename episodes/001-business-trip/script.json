@@ -46,6 +46,11 @@
   "acting",
   "guilty"
  ],
+ "rooms": {
+  "car": "road",
+  "arrive": "road",
+  "tuna": "kitchen"
+ },
  "lines": [
   {
    "shot": "trip",

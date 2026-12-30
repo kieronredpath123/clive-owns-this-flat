@@ -23,7 +23,7 @@ function run(args) {
 async function open(browser) {
   const page = await browser.newPage();
   page.on('pageerror', e => { console.error('page error:', e.message); process.exit(1); });
-  await page.goto(`http://localhost:${server.address().port}/engine/index.html?ep=${ep}`);
+  await page.goto(`http://localhost:${server.address().port}/engine/index.html?ep=${ep}${process.env.LOOK ? '&look=' + process.env.LOOK : ''}`);
   await page.waitForFunction('window.ready', null, { timeout: 60000 });
   return page;
 }

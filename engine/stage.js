@@ -1,12 +1,16 @@
 // Reusable cast, props, rooms and camera helpers. Episodes get all of this as `kit`.
 import * as T from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+// ?look=2 is the glossy toy look: shiny vinyl surfaces, big wet eyes with coloured irises, a pink rim light and richer colour
+const NEW=new URLSearchParams(location.search).get('look')=='2';
 const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(1080,1920,false);
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(35,1080/1920,.1,60);
 const hemi=new T.HemisphereLight(0xfff4e4,0x9a8d86,1.9);S.add(hemi);
 const sun=new T.DirectionalLight(0xfff0d8,2.6);sun.position.set(-4,7,6);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);
 Object.assign(sun.shadow.camera,{left:-5,right:5,top:6,bottom:-3,far:25});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=4;S.add(sun,sun.target);
-const mats={};const M=(c,r=.75)=>mats[c+'_'+r]??=new T.MeshStandardMaterial({color:c,roughness:r});
+if(NEW){S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.22;R.toneMappingExposure=.98;const rim=new T.DirectionalLight(0xffb8dc,1.5);rim.position.set(5,4.5,-5);S.add(rim);const fill=new T.DirectionalLight(0x9fd0ff,.5);fill.position.set(-6,2,-3);S.add(fill)}
+const mats={};const M=(c,r=.75)=>mats[c+'_'+r]??=NEW?new T.MeshPhysicalMaterial({color:c,roughness:Math.min(r,.5),clearcoat:.3,clearcoatRoughness:.35}):new T.MeshStandardMaterial({color:c,roughness:r});
 const add=(p,g,m,x=0,y=0,z=0,sx=1,sy=sx,sz=sx)=>{const o=new T.Mesh(g,typeof m=='object'?m:M(m));o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const sph=new T.SphereGeometry(1,32,24),cyl=new T.CylinderGeometry(1,1,1,28);
 const cap=(r,l)=>new T.CapsuleGeometry(r,l,6,16);
@@ -17,7 +21,7 @@ const F="'Inter'",cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>{x=cl(x);retur
 
 // ---------- cat
 const WH=0xf6efe4;
-function cat({fur:FUR=0x8b95a8,dark:DK=0x5a6377,eye=0xf4e9a8,brows=0x3a4152,scarf}={}){const g=G(),b=G(g),c={g,b};
+function cat({fur:FUR=0x8b95a8,dark:DK=0x5a6377,eye=0xf4e9a8,iris=0xf0a92a,brows=0x3a4152,scarf}={}){const g=G(),b=G(g),c={g,b};
  const bodyG=new T.LatheGeometry(new T.SplineCurve([[0,0],[.3,.01],[.44,.1],[.48,.26],[.43,.5],[.33,.74],[.22,.92],[0,.98]].map(p=>new T.Vector2(...p))).getPoints(40),40);
  add(b,bodyG,FUR);add(b,sph,WH,0,.42,.19,.28,.38,.26);
  for(const s of[-1,1]){add(b,sph,FUR,s*.36,.2,.12,.2,.24,.3);add(b,sph,WH,s*.38,.07,.38,.13,.08,.17);}
@@ -34,7 +38,7 @@ function cat({fur:FUR=0x8b95a8,dark:DK=0x5a6377,eye=0xf4e9a8,brows=0x3a4152,scar
  c.mouth=add(h,sph,0x6b2430,0,-.235,.37,.08,.01,.06);
  for(const x of[-.12,0,.12]){const o=add(h,cap(.022,.11),DK,x,.3-Math.abs(x)*.25,.26-Math.abs(x)*.15);o.rotation.x=-.85}
  c.eyes=[-1,1].map(s=>{const e=G(h,s*.175,.05,.285);const w=add(e,sph,eye,0,0,0,.125);w.castShadow=false;
-  const pu=G(e);add(pu,sph,M(0x15161c,.25),0,0,.062,.074,.088,.07).castShadow=false;add(pu,sph,new T.MeshBasicMaterial({color:0xffffff}),-.025,.04,.125,.02).castShadow=false;
+  const pu=G(e);if(NEW){e.scale.setScalar(1.16);const wh=new T.MeshBasicMaterial({color:0xffffff});pu.children[0]?.scale;add(pu,sph,wh,-.036,.05,.112,.032).castShadow=false;add(pu,sph,wh,.034,-.04,.118,.014).castShadow=false}add(pu,sph,M(0x15161c,.25),0,0,NEW?.058:.062,NEW?.09:.074,NEW?.104:.088,.07).castShadow=false;add(pu,sph,new T.MeshBasicMaterial({color:0xffffff}),-.025,.04,.125,.02).castShadow=false;
   const lid=add(e,new T.SphereGeometry(.142,28,14,0,7,0,Math.PI/2),new T.MeshStandardMaterial({color:DK,roughness:.8,side:T.DoubleSide}));
   const br=add(h,cap(.024,.13),brows,s*.18,.225,.36);br.rotation.z=1.57;return{s,pu,lid,br}});
  if(scarf){add(b,new T.TorusGeometry(.25,.06,12,40),scarf,0,.84,.06).rotation.x=1.35;const q=new T.Shape();q.moveTo(-.26,0);q.lineTo(.26,0);q.lineTo(0,-.36);const k=add(b,new T.ExtrudeGeometry(q,{depth:.02,bevelSize:.012,bevelThickness:.012}),scarf,0,.8,.36);k.rotation.x=-.2;for(const[x,y]of[[-.1,-.07],[.1,-.07],[0,-.18]])add(k,sph,0xffffff,x,y,.035,.022,.022,.008);c.key=G(b)}
@@ -72,7 +76,7 @@ function person(o){const g=G(),p={g};const{skin,top,leg,hair}=o;
   p.mouth.scale.set(.09+smile*.05,.014+mouth*.07,.03);
   [l,r].forEach((v,i)=>{const q=p.arm[i];q.a.rotation.set(v[0],0,q.s*v[1]);q.f.rotation.set(-v[2],0,0)})};
  p.at=(x,y,z,r=0,s=1)=>{g.visible=true;g.position.set(x,y,z);g.rotation.set(0,r,0);g.scale.setScalar(s)};return p}
-const C=cat(),R2=cat({fur:0xd98a45,dark:0x9c5423,eye:0xbfe3a0,brows:0x6b3518,scarf:0x1f8f8a}),D=person({skin:0xeab794,top:0x3f7f6b,leg:0x3d4a6b,hair:0x6b3f26,shoe:0xe9e3d6}),Dn=person({skin:0xeab794,top:0xeab794,leg:0xeab794,hair:0x6b3f26,shoe:0xeab794}),V=person({skin:0x9a6242,top:0x5aa9c4,leg:0x5aa9c4,hair:0x231a1c,shoe:0xffffff,bun:1,fore:0x9a6242,hand:0x8f7fd6});
+const C=cat(),R2=cat({fur:0xd98a45,dark:0x9c5423,eye:0xbfe3a0,iris:0x58c26a,brows:0x6b3518,scarf:0x1f8f8a}),D=person({skin:0xeab794,top:0x3f7f6b,leg:0x3d4a6b,hair:0x6b3f26,shoe:0xe9e3d6}),Dn=person({skin:0xeab794,top:0xeab794,leg:0xeab794,hair:0x6b3f26,shoe:0xeab794}),V=person({skin:0x9a6242,top:0x5aa9c4,leg:0x5aa9c4,hair:0x231a1c,shoe:0xffffff,bun:1,fore:0x9a6242,hand:0x8f7fd6});
 // ---------- props
 const mk=f=>{const g=G();f(g);return g};
 const caseP=mk(g=>{add(g,rbox(.8,.58,.26,.08),0x9b5a34,0,.31,0);for(const x of[-.24,.24])add(g,rbox(.07,.6,.28,.02),0x5f341d,x,.31,0);add(g,new T.TorusGeometry(.1,.025,8,20,3.14),0x5f341d,0,.6,0);
@@ -120,9 +124,12 @@ const vetr=mk(g=>{wall(g,0xa7d3cc,0xdfe3e6,0xffffff);for(let i=0;i<4;i++){add(g,
  add(g,new T.PlaneGeometry(3.6,.95),text(1080,285,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#c92f45';x.fillRect(40,110,120,42);x.fillRect(79,71,42,120);x.fillStyle='#1f5b57';x.font=`900 118px ${F}`;x.fillText('THE VET',200,182)}),0,4.15,-2.5)});
 const exam=mk(g=>{wall(g,0xa7d3cc,0xdfe3e6,0xffffff);add(g,rbox(5,.16,2,.05),M(0xcfd6dc,.35),0,.0,0);add(g,rbox(1.3,1.6,.06,.02),0xffffff,-1.1,3.3,-2.5);for(let i=0;i<4;i++)add(g,rbox(.9-.16*i,.1,.03,.02),0x6fa8a0,-1.1,3.8-i*.3,-2.44)});
 const hall=mk(g=>{wall(g,0x5d6a96,0x7b5d57,0xb9bdd6);add(g,rbox(2.2,5.2,.12,.04),0x39426b,1.1,2.6,-2.5);add(g,sph,M(0xe8b23a,.3),.3,2.4,-2.35,.1);add(g,rbox(2.6,.06,1.7,.05),0x9a5148,0,.02,.1)});
-// kitchen floor with a fridge: fridge.door.rotation.y opens it (0 to -2), fridge.glow is the light inside
+// kitchen floor with a fridge: fridge.door.rotation.y opens it, 0 shut to +2 open (hinge on the right, swings out into the room; a minus number pushes the door back through the shelves), fridge.glow is the light inside
 const fridge=mk(g=>{wall(g,0xf0c9b4,0x8d9fb5,0xf2ead9);for(let i=-9;i<10;i++)for(let j=0;j<7;j++)add(g,rbox(.62,.4,.04,.02),(i*3+j)%7?0xfaf3e8:0xe7b8a0,i*.66+(j%2)*.33,2.3+j*.44,-2.53).castShadow=false;
  add(g,rbox(3.6,2,1.4,.05),0x5b7a99,-2.7,1,-1.8);add(g,rbox(3.7,.14,1.5,.04),0xf5efe4,-2.7,2.05,-1.8);for(const x of[-3.5,-2.3]){add(g,rbox(1.05,1.6,.05,.03),0x6b8aa8,x,1,-1.08);add(g,cap(.025,.2),0xe8b23a,x+.35,1.3,-1.02)}
+ if(NEW){g.sky=new T.MeshBasicMaterial({color:0x9fd8f5});add(g,rbox(2.0,1.7,.1,.04),0xffffff,-2.9,3.75,-2.5);add(g,new T.PlaneGeometry(1.75,1.45),g.sky,-2.9,3.75,-2.43).castShadow=false;add(g,rbox(.07,1.45,.04,.01),0xffffff,-2.9,3.75,-2.41);add(g,rbox(1.75,.07,.04,.01),0xffffff,-2.9,3.75,-2.41);
+  add(g,cyl,0x2f3547,-.75,4.7,-2.45,.42,.08,.42).rotation.x=1.57;add(g,cyl,0xfffaf0,-.75,4.7,-2.41,.36,.06,.36).rotation.x=1.57;add(g,cap(.02,.2),0x2f3547,-.75,4.8,-2.36);add(g,cap(.02,.13),0xc92f45,-.68,4.7,-2.36).rotation.z=1.57;
+  const pl=G(g,-3.9,2.12,-1.7);add(pl,new T.CylinderGeometry(.22,.16,.34,24),0xc96f4a,0,.17,0);for(let i=0;i<7;i++){const l=add(pl,sph,i%2?0x3f7f4c:0x57995f,Math.cos(i*2.4)*.16,.55+.07*i,Math.sin(i*2.4)*.12,.07,.26,.03);l.rotation.set(0,i,Math.cos(i*2.4)*-.6)}}
  const f=G(g,.95,0,-1.75),c=0xe8eef0;add(f,rbox(.12,4.1,1.3,.04),c,-.92,2.1,0);add(f,rbox(.12,4.1,1.3,.04),c,.92,2.1,0);add(f,rbox(1.95,.14,1.3,.04),c,0,4.1,0);add(f,rbox(1.95,.2,1.3,.04),c,0,.12,0);
  g.glow=new T.MeshStandardMaterial({color:0xffffff,emissive:0xfff1c8,emissiveIntensity:.35});add(f,rbox(1.8,3.9,.06,.01),g.glow,0,2.1,-.58);for(const y of[1.15,2.05,2.95])add(f,rbox(1.76,.05,1.1,.01),0xcfe0e8,0,y,0);
  add(f,rbox(.4,.62,.4,.05),0xffffff,-.5,1.5,.1);add(f,rbox(.41,.2,.41,.03),0x3a7bd0,-.5,1.45,.1);add(f,sph,0x8fbf5a,.35,1.4,.1,.26,.22,.26);add(f,rbox(.7,.2,.45,.05),0xf2c84b,.25,2.18,.1);add(f,cyl,0xc7434f,-.5,2.3,.1,.15,.45,.15);for(let i=0;i<4;i++)add(f,sph,0xc96f4a,-.5+.3*i,.45,.2,.15);
@@ -139,5 +146,5 @@ export const view={wide:0};const look=(p,q,f=35)=>{cam.fov=f+view.wide;cam.posit
 const mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
 const dolly=(p,p1,q,q1,u,f)=>look(mix(p,p1,ez(u)),mix(q,q1,ez(u)),f);
 const line=(x,a,b,c)=>{x.font=`800 ${c??60}px ${F}`;x.fillText(a,60,b)};
-export const kit={talk:()=>0,Dn,trousers,fkey,duck,tap,bath,R2,box,broom,salmon,biscuits,lock,fridge,C,D,V,caseP,bowl,chunks,tin,carrier,note,page,thermo,glove,dog,rabbit,parrot,shoes,wheel,pops,living,kitchen,car,vetr,exam,hall,T,S,M,G,add,sph,cyl,cap,rbox,text,mk,wall,all,F,cl,ez,pop,lerp,mix,put,look,dolly,line};
+export const kit={NEW,talk:()=>0,Dn,trousers,fkey,duck,tap,bath,R2,box,broom,salmon,biscuits,lock,fridge,C,D,V,caseP,bowl,chunks,tin,carrier,note,page,thermo,glove,dog,rabbit,parrot,shoes,wheel,pops,living,kitchen,car,vetr,exam,hall,T,S,M,G,add,sph,cyl,cap,rbox,text,mk,wall,all,F,cl,ez,pop,lerp,mix,put,look,dolly,line};
 export {R,S,cam,hemi,sun};

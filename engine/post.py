@@ -47,11 +47,14 @@ def send(ep):
         sys.exit(f"{ep} is not approved")
     if ep in posted():
         sys.exit(f"{ep} was already posted")
+    user = os.environ.get("UPLOAD_POST_USER", "").strip()
+    if user.lower() in ("", "default"):   # "default" is FinShorts' profile on the same Upload-Post account
+        sys.exit("UPLOAD_POST_USER must be Clive's own Upload-Post profile")
     headers = {"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}
     platforms = [p.strip() for p in (os.environ.get("PLATFORMS") or "tiktok").split(",") if p.strip()]
     if not platforms or set(platforms) - {"tiktok", "instagram"}:
         sys.exit(f"PLATFORMS must be tiktok and/or instagram, not {platforms}")
-    data = [("user", os.environ["UPLOAD_POST_USER"]), *[("platform[]", p) for p in platforms],
+    data = [("user", user), *[("platform[]", p) for p in platforms],
             ("title", s["caption"] + " " + " ".join("#" + h for h in s["hashtags"])),
             ("privacy_level", "PUBLIC_TO_EVERYONE"), ("is_aigc", "true"),
             ("disable_duet", "false"), ("disable_stitch", "false"), ("disable_comment", "false"),

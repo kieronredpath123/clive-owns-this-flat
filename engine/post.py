@@ -9,6 +9,7 @@ never FinShorts' profile). PLATFORMS picks where, separated by commas
 """
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -72,7 +73,12 @@ def send(ep):
         r = requests.post(f"{API}/upload", headers={**headers, "Idempotency-Key": f"clive-{ep}"}, data=data,
                           files={"video": (f"{ep}.mp4", f, "video/mp4")}, timeout=600)
     if r.status_code >= 400:
-        sys.exit(f"Upload-Post refused {ep}: HTTP {r.status_code}")
+        try:
+            why = str(r.json().get("message") or r.json().get("error") or "")
+        except ValueError:
+            why = ""
+        # the logs are public: never print email addresses
+        sys.exit(f"Upload-Post refused {ep}: HTTP {r.status_code} {re.sub(r'[^ ]+@[^ ]+', '[email]', why)[:300]}")
     req = r.json().get("request_id")
     # recorded before waiting, so a timeout can never lead to a second post
     record(ep, status="submitted", platforms=platforms, request_id=req)

@@ -84,7 +84,7 @@ def meow(d, f, amp):
 
 FX = {"pop": lambda: tone(300, 900, .09, .3), "thud": lambda: tone(150, 60, .16, .7),
       "ding": lambda: tone(2200, 1800, .12, .2), "chirp": lambda: tone(1500, 900, .12, .15),
-      "rise": lambda: tone(300, 1500, .6, .14), "rustle": lambda: noise(.35, .5),
+      "rise": lambda: tone(300, 1500, .6, .14), "rustle": lambda: noise(.35, .5), "hiss": lambda: noise(1.4, .3),
       "scribble": lambda: noise(.11, .4), "mew": lambda: meow(.6, 440, .14), "yowl": lambda: meow(1.15, 560, .34)}
 
 # original sneaky pizzicato tune: Am F Dm E

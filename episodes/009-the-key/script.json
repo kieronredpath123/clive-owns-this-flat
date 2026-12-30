@@ -1,0 +1,244 @@
+{
+ "title": "The key",
+ "card": [
+  "MY CATS WAITED",
+  "UNTIL I SHOWERED"
+ ],
+ "approved": true,
+ "yt_title": "My cats waited until I was in the shower",
+ "caption": "never shower with the door open",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "funny",
+  "animation",
+  "shower"
+ ],
+ "highlight": [
+  "locked",
+  "fridge",
+  "key",
+  "trousers",
+  "shower",
+  "singing",
+  "water",
+  "nine",
+  "salmon",
+  "jungle",
+  "steam",
+  "duck",
+  "pocket",
+  "stopped",
+  "move",
+  "see",
+  "tap",
+  "ran",
+  "professional",
+  "shelf",
+  "note",
+  "personal",
+  "phone"
+ ],
+ "lines": [
+  {
+   "shot": "hook",
+   "who": "clive",
+   "text": "My tenant has locked my fridge.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "thud",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "trousers",
+   "who": "clive",
+   "text": "The key is in his trousers. His trousers are on the bathroom floor.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "ding",
+     0.25
+    ]
+   ]
+  },
+  {
+   "shot": "shower",
+   "who": "clive",
+   "text": "And Dave is in the shower. Singing.",
+   "gap": 0.2
+  },
+  {
+   "shot": "sing",
+   "who": "dave",
+   "text": "La la la, la la laaa, oh yeah!",
+   "gap": 0.25
+  },
+  {
+   "shot": "watch",
+   "who": "reggie",
+   "text": "Okay. You go in. I'll keep watch.",
+   "gap": 0.2
+  },
+  {
+   "shot": "whyme",
+   "who": "clive",
+   "text": "Why me?",
+   "gap": 0.2
+  },
+  {
+   "shot": "tie",
+   "who": "reggie",
+   "text": "Because I've got the plan. And you've got the tie.",
+   "gap": 0.25
+  },
+  {
+   "shot": "clause",
+   "who": "clive",
+   "text": "I don't do water. It's in my tenancy agreement. Clause nine.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "pop",
+     3.3
+    ]
+   ]
+  },
+  {
+   "shot": "salmon",
+   "who": "reggie",
+   "text": "Clive. The salmon.",
+   "gap": 0.35,
+   "hush": true
+  },
+  {
+   "shot": "wentin",
+   "who": "clive",
+   "text": "I went in.",
+   "gap": 0.35,
+   "hush": true
+  },
+  {
+   "shot": "jungle",
+   "who": "clive",
+   "text": "It was like a jungle in there. Steam. Dripping. A rubber duck, watching me.",
+   "gap": 0.2
+  },
+  {
+   "shot": "found",
+   "who": "clive",
+   "text": "I found the trousers. I found the pocket. I found the key.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "ding",
+     3.25
+    ]
+   ]
+  },
+  {
+   "shot": "stopped",
+   "who": "clive",
+   "text": "And then, the singing stopped.",
+   "gap": 0.45,
+   "hush": true
+  },
+  {
+   "shot": "daveq",
+   "who": "dave",
+   "text": "Clive?",
+   "gap": 0.35,
+   "hush": true
+  },
+  {
+   "shot": "notmove",
+   "who": "clive",
+   "text": "I did not move. He can't see me if I don't move.",
+   "gap": 0.3,
+   "hush": true
+  },
+  {
+   "shot": "why",
+   "who": "dave",
+   "text": "Clive, why have you got my key?",
+   "gap": 0.3,
+   "hush": true
+  },
+  {
+   "shot": "could",
+   "who": "clive",
+   "text": "He could see me.",
+   "gap": 0.35
+  },
+  {
+   "shot": "tap",
+   "who": "clive",
+   "text": "But Reggie was in the kitchen. And Reggie had found the hot tap.",
+   "gap": 0.2
+  },
+  {
+   "shot": "enjoy",
+   "who": "reggie",
+   "text": "Hey, Dave. Enjoy.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "hiss",
+     0.95
+    ]
+   ]
+  },
+  {
+   "shot": "cold",
+   "who": "dave",
+   "text": "Cold! Cold! That's cold! Who's running the tap?",
+   "gap": 0.2,
+   "fx": [
+    [
+     "hiss",
+     0
+    ]
+   ]
+  },
+  {
+   "shot": "ran",
+   "who": "clive",
+   "text": "I ran. Key in my mouth. Like a professional.",
+   "gap": 0.2
+  },
+  {
+   "shot": "nosalmon",
+   "who": "clive",
+   "text": "We opened the fridge. Top shelf. And there was no salmon.",
+   "gap": 0.3
+  },
+  {
+   "shot": "justnote",
+   "who": "clive",
+   "text": "Just a note.",
+   "gap": 0.3,
+   "hush": true,
+   "fx": [
+    [
+     "pop",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "justnote",
+   "who": "dave",
+   "text": "Nice try, lads. I had it for lunch.",
+   "gap": 0.4,
+   "hush": true
+  },
+  {
+   "shot": "personal",
+   "who": "reggie",
+   "text": "Okay. Now it's personal. Clive, where does he keep his phone?",
+   "gap": 0.9
+  }
+ ]
+}

@@ -72,7 +72,7 @@ function person(o){const g=G(),p={g};const{skin,top,leg,hair}=o;
   p.mouth.scale.set(.09+smile*.05,.014+mouth*.07,.03);
   [l,r].forEach((v,i)=>{const q=p.arm[i];q.a.rotation.set(v[0],0,q.s*v[1]);q.f.rotation.set(-v[2],0,0)})};
  p.at=(x,y,z,r=0,s=1)=>{g.visible=true;g.position.set(x,y,z);g.rotation.set(0,r,0);g.scale.setScalar(s)};return p}
-const C=cat(),R2=cat({fur:0xd98a45,dark:0x9c5423,eye:0xbfe3a0,brows:0x6b3518,scarf:0x1f8f8a}),D=person({skin:0xeab794,top:0x3f7f6b,leg:0x3d4a6b,hair:0x6b3f26,shoe:0xe9e3d6}),V=person({skin:0x9a6242,top:0x5aa9c4,leg:0x5aa9c4,hair:0x231a1c,shoe:0xffffff,bun:1,fore:0x9a6242,hand:0x8f7fd6});
+const C=cat(),R2=cat({fur:0xd98a45,dark:0x9c5423,eye:0xbfe3a0,brows:0x6b3518,scarf:0x1f8f8a}),D=person({skin:0xeab794,top:0x3f7f6b,leg:0x3d4a6b,hair:0x6b3f26,shoe:0xe9e3d6}),Dn=person({skin:0xeab794,top:0xeab794,leg:0xeab794,hair:0x6b3f26,shoe:0xeab794}),V=person({skin:0x9a6242,top:0x5aa9c4,leg:0x5aa9c4,hair:0x231a1c,shoe:0xffffff,bun:1,fore:0x9a6242,hand:0x8f7fd6});
 // ---------- props
 const mk=f=>{const g=G();f(g);return g};
 const caseP=mk(g=>{add(g,rbox(.8,.58,.26,.08),0x9b5a34,0,.31,0);for(const x of[-.24,.24])add(g,rbox(.07,.6,.28,.02),0x5f341d,x,.31,0);add(g,new T.TorusGeometry(.1,.025,8,20,3.14),0x5f341d,0,.6,0);
@@ -100,6 +100,13 @@ const broom=mk(g=>{add(g,cap(.045,2.5),0xc49a62,0,1.6,0);add(g,rbox(.8,.16,.2,.0
 const salmon=mk(g=>{add(g,cyl,0xffffff,0,.03,0,.52,.05,.52);add(g,cyl,0xe6edf2,0,.065,0,.36,.02,.36);const f=add(g,rbox(.66,.16,.34,.07),0xf08a63,0,.15,0);f.rotation.y=.25;for(let i=0;i<4;i++){const l=add(g,cap(.012,.26),0xffd9c4,-.2+i*.13,.24,.03-.03*i);l.rotation.set(1.57,0,.3)}add(g,sph,0xf2d64b,.3,.12,.24,.1,.05,.1);for(let i=0;i<4;i++)add(g,sph,0x5fa36a,-.32+.05*i,.12,.22+.03*(i%2),.06)});
 const biscuits=mk(g=>{let s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<34;i++){const a=r()*6.3,q=Math.sqrt(r())*.3;const o=add(g,cyl,i%3?0x8a6238:0x6f4c2a,Math.cos(a)*q,.25+(.3-q)*.35*r(),Math.sin(a)*q,.055,.05,.055);o.rotation.set(r()*3,r()*3,0)}});
 const lock=mk(g=>{add(g,rbox(.62,.5,.2,.07),M(0xe8b23a,.3),0,0,0);const t=add(g,new T.TorusGeometry(.19,.05,12,28,3.14),M(0xc4ccd4,.25),0,.25,0);for(const s of[-1,1])add(g,cap(.05,.1),M(0xc4ccd4,.25),s*.19,.22,0);add(g,sph,0x3a2716,0,.03,.12,.055,.055,.02);add(g,rbox(.04,.13,.03,.01),0x3a2716,0,-.07,.12)});
+const trousers=mk(g=>{add(g,rbox(1.3,.16,.6,.07),0x3d4a6b,0,.09,0).rotation.y=.2;add(g,rbox(1.1,.16,.55,.07),0x44527a,.15,.2,.1).rotation.y=-.35;add(g,rbox(.36,.03,.3,.02),0x2f3a57,.3,.29,.15).rotation.y=-.35;add(g,rbox(.5,.1,.12,.03),0x5f341d,-.45,.3,.05).rotation.y=.3});
+const fkey=mk(g=>{const gold=M(0xe8b23a,.3);add(g,new T.TorusGeometry(.14,.04,10,24),gold,0,0,0);add(g,cap(.035,.42),gold,.38,0,0).rotation.z=1.57;add(g,rbox(.07,.14,.05,.01),gold,.52,-.09,0);add(g,rbox(.07,.1,.05,.01),gold,.4,-.07,0)});
+const duck=mk(g=>{add(g,sph,0xf7d038,0,.22,0,.3,.22,.24);add(g,sph,0xf7d038,.16,.5,0,.17);add(g,sph,0xf08a2e,.34,.47,0,.1,.04,.08);for(const s of[-1,1])add(g,sph,M(0x201a1a,.3),.24,.55,s*.1,.03);add(g,sph,0xf7d038,-.3,.3,0,.1,.1,.12)});
+// kitchen tap: tap.hot.rotation.y turns the hot handle, tap.water.visible runs it
+const tap=mk(g=>{const m=M(0xc4ccd4,.25);add(g,rbox(1.5,.03,.9,.03),0x9aa7b3,0,.02,0);add(g,cyl,m,0,.1,-.3,.09,.2,.09);add(g,cap(.05,.6),m,0,.5,-.3);add(g,cap(.05,.4),m,0,.82,-.08).rotation.x=1.57;add(g,cap(.045,.1),m,0,.76,.14);
+ for(const[n,x,c]of[['hot',-.32,0xd63f3a],['coldh',.32,0x2f6fc9]]){const h=g[n]=G(g,x,.14,-.3);add(h,cyl,c,0,.06,0,.1,.1,.1);add(h,cap(.03,.22),c,0,.12,.12).rotation.x=1.57}
+ g.water=add(g,cyl,new T.MeshStandardMaterial({color:0x8fd3ff,transparent:true,opacity:.75}),0,.38,.14,.035,.68,.035);g.water.castShadow=false});
 // ---------- sets
 const wall=(g,c,fl,sk)=>{add(g,rbox(14,9,.1,.01),c,0,4.4,-2.6).castShadow=false;add(g,rbox(14,.1,10,.01),fl,0,-.05,1).castShadow=false;add(g,rbox(14,.35,.1,.02),sk,0,.17,-2.5)};
 const sofa=g=>{add(g,rbox(4.4,.75,1.7,.2),0xe0a63a,0,.5,-.9);add(g,rbox(4.4,1.5,.5,.22),0xd4972b,0,1.25,-1.7);for(const s of[-1,1]){add(g,rbox(.5,1.15,1.8,.2),0xd4972b,s*2.25,.65,-.85);add(g,rbox(1.9,.28,1.5,.12),0xecb54c,s*.98,.93,-.8)}};
@@ -120,11 +127,17 @@ const fridge=mk(g=>{wall(g,0xf0c9b4,0x8d9fb5,0xf2ead9);for(let i=-9;i<10;i++)for
  g.glow=new T.MeshStandardMaterial({color:0xffffff,emissive:0xfff1c8,emissiveIntensity:.35});add(f,rbox(1.8,3.9,.06,.01),g.glow,0,2.1,-.58);for(const y of[1.15,2.05,2.95])add(f,rbox(1.76,.05,1.1,.01),0xcfe0e8,0,y,0);
  add(f,rbox(.4,.62,.4,.05),0xffffff,-.5,1.5,.1);add(f,rbox(.41,.2,.41,.03),0x3a7bd0,-.5,1.45,.1);add(f,sph,0x8fbf5a,.35,1.4,.1,.26,.22,.26);add(f,rbox(.7,.2,.45,.05),0xf2c84b,.25,2.18,.1);add(f,cyl,0xc7434f,-.5,2.3,.1,.15,.45,.15);for(let i=0;i<4;i++)add(f,sph,0xc96f4a,-.5+.3*i,.45,.2,.15);
  const d=g.door=G(f,.95,2.1,.68);add(d,rbox(1.98,4.1,.16,.06),c,-.95,0,.05);add(d,cap(.045,.9),M(0xaab4bc,.3),-1.72,.3,.2);for(const[x,y,k]of[[-.6,1.2,0xc92f45],[-1.1,1.35,0x3f7f6b]])add(d,sph,k,x,y,.16,.07,.07,.04);add(d,new T.PlaneGeometry(.62,.74),text(310,370,(x,w,h)=>{x.fillStyle='#fffaf0';x.fillRect(0,0,w,h);x.fillStyle='#c92f45';x.font=`900 52px ${F}`;x.textAlign='center';x.fillText('DIET',w/2,80);x.fillStyle='#27324d';x.font=`800 34px ${F}`;['Mon: dry','Tue: dry','Wed: dry','Thu: dry'].forEach((q,i)=>x.fillText(q,w/2,140+i*52))}),-.85,.85,.15)});
-const all=[R2.g,box,broom,salmon,biscuits,lock,fridge,C.g,D.g,V.g,caseP,bowl,chunks,tin,carrier,note,thermo,glove,dog,rabbit,parrot,shoes,wheel,...pops,living,kitchen,car,vetr,exam,hall];
+// bathroom: bath.curtain can shake (position.x), bath.steam is a list of puffs for the shot to move. Dn is Dave with no shirt, for behind the curtain.
+const bath=mk(g=>{wall(g,0xbfe0e6,0xe8e4dc,0xffffff);for(let i=-10;i<11;i++)for(let j=0;j<5;j++)add(g,rbox(.62,.5,.04,.02),(i+j)%2?0xffffff:0xe6f3f5,i*.66,.55+j*.54,-2.53).castShadow=false;
+ add(g,rbox(4.4,1.15,1.6,.12),0xffffff,-.5,.575,-1.7);add(g,rbox(4.1,.06,1.3,.02),0xdfeef2,-.5,1.14,-1.7);add(g,cap(.035,4.6),M(0xc4ccd4,.3),-.5,2.45,-.95).rotation.z=1.57;
+ const c=g.curtain=G(g);for(let i=0;i<19;i++)add(c,cap(.13,1.6),i%2?0x2f9c95:0x3bb3aa,-2.55+i*.215,1.52,-.95+(i%2?.05:0));
+ add(g,cap(.04,1.1),M(0xc4ccd4,.3),1.55,3.6,-2.4);add(g,cyl,M(0xc4ccd4,.3),1.3,4.1,-2.15,.22,.08,.22).rotation.x=.5;add(g,rbox(1.7,.06,1.1,.04),0xf2a7b5,.9,.03,.35);
+ g.steam=[];const sm=new T.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.3,roughness:1});for(let i=0;i<12;i++){const q=add(g,sph,sm,0,0,0,.5);q.castShadow=q.receiveShadow=false;g.steam.push(q)}});
+const all=[Dn.g,trousers,fkey,duck,tap,bath,R2.g,box,broom,salmon,biscuits,lock,fridge,C.g,D.g,V.g,caseP,bowl,chunks,tin,carrier,note,thermo,glove,dog,rabbit,parrot,shoes,wheel,...pops,living,kitchen,car,vetr,exam,hall];
 const put=(o,x,y,z,r=0,s=1)=>{o.visible=true;o.position.set(x,y,z);o.rotation.set(0,r,0);o.scale.setScalar(s)};
 export const view={wide:0};const look=(p,q,f=35)=>{cam.fov=f+view.wide;cam.position.set(...p);cam.lookAt(...q);cam.updateProjectionMatrix();sun.target.position.set(q[0],q[1]*.5,0)};
 const mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
 const dolly=(p,p1,q,q1,u,f)=>look(mix(p,p1,ez(u)),mix(q,q1,ez(u)),f);
 const line=(x,a,b,c)=>{x.font=`800 ${c??60}px ${F}`;x.fillText(a,60,b)};
-export const kit={talk:()=>0,R2,box,broom,salmon,biscuits,lock,fridge,C,D,V,caseP,bowl,chunks,tin,carrier,note,page,thermo,glove,dog,rabbit,parrot,shoes,wheel,pops,living,kitchen,car,vetr,exam,hall,T,S,M,G,add,sph,cyl,cap,rbox,text,mk,wall,all,F,cl,ez,pop,lerp,mix,put,look,dolly,line};
+export const kit={talk:()=>0,Dn,trousers,fkey,duck,tap,bath,R2,box,broom,salmon,biscuits,lock,fridge,C,D,V,caseP,bowl,chunks,tin,carrier,note,page,thermo,glove,dog,rabbit,parrot,shoes,wheel,pops,living,kitchen,car,vetr,exam,hall,T,S,M,G,add,sph,cyl,cap,rbox,text,mk,wall,all,F,cl,ez,pop,lerp,mix,put,look,dolly,line};
 export {R,S,cam,hemi,sun};

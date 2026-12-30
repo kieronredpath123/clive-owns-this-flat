@@ -1,10 +1,11 @@
-"""Post the next approved episode to TikTok and Instagram through Upload-Post.
+"""Post the next approved episode to TikTok and YouTube Shorts through Upload-Post.
 
 python engine/post.py next         prints the next approved, unposted, animated episode (nothing if none)
 python engine/post.py send <id>    posts out/<id>/video.mp4 and records it in posted.json
 
 Needs UPLOAD_POST_API_KEY and UPLOAD_POST_USER (the new account's own Upload-Post profile,
-never FinShorts' profile). PLATFORMS picks where: "tiktok", "instagram" or both with a comma. An episode is only ever posted when Kieron has approved it.
+never FinShorts' profile). PLATFORMS picks where, separated by commas
+(tiktok, youtube, instagram); without it, TikTok and YouTube. An episode is only ever posted when Kieron has approved it.
 """
 import json
 import os
@@ -51,14 +52,20 @@ def send(ep):
     if user.lower() in ("", "default"):   # "default" is FinShorts' profile on the same Upload-Post account
         sys.exit("UPLOAD_POST_USER must be Clive's own Upload-Post profile")
     headers = {"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}
-    platforms = [p.strip() for p in (os.environ.get("PLATFORMS") or "tiktok").split(",") if p.strip()]
-    if not platforms or set(platforms) - {"tiktok", "instagram"}:
-        sys.exit(f"PLATFORMS must be tiktok and/or instagram, not {platforms}")
+    platforms = [p.strip() for p in (os.environ.get("PLATFORMS") or "tiktok,youtube").split(",") if p.strip()]
+    if not platforms or set(platforms) - {"tiktok", "youtube", "instagram"}:
+        sys.exit(f"PLATFORMS must be from tiktok, youtube, instagram, not {platforms}")
     data = [("user", user), *[("platform[]", p) for p in platforms],
             ("title", s["caption"] + " " + " ".join("#" + h for h in s["hashtags"])),
             ("privacy_level", "PUBLIC_TO_EVERYONE"), ("is_aigc", "true"),
             ("disable_duet", "false"), ("disable_stitch", "false"), ("disable_comment", "false"),
             ("cover_timestamp", "1000"), ("async_upload", "true")]
+    if "youtube" in platforms:   # upright and under 3 minutes, so YouTube makes it a Short; 23 = Comedy
+        data += [("youtube_title", s["yt_title"][:100]), ("privacyStatus", "public"), ("categoryId", "23"),
+                 ("youtube_description", f"{s['caption']}\n\nClive is a cat. Clive owns this flat. Dave just lives here.\n\n"
+                                         + " ".join("#" + h for h in s["hashtags"])),
+                 ("containsSyntheticMedia", "true"), ("selfDeclaredMadeForKids", "false")]
+        data += [("tags[]", h) for h in s["hashtags"]]
     if "instagram" in platforms:
         data += [("media_type", "REELS"), ("is_ai_generated", "true"), ("thumb_offset", "1000")]
     with open(ROOT / "out" / ep / "video.mp4", "rb") as f:

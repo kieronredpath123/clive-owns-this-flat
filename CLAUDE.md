@@ -1,6 +1,6 @@
 # Clive Owns This Flat
 
-3D animated comedy shorts for their own TikTok and Instagram accounts. Owner: Kieron. Separate from FinShorts: never share its
+3D animated comedy shorts for their own TikTok account and YouTube channel. Owner: Kieron. Separate from FinShorts: never share its
 Upload-Post profile, scripts or state.
 
 ## The show
@@ -15,7 +15,7 @@ between what he says and what we see. Dave is kind and tired. Jess is Dave's gir
 - Each episode has its own story and a last-line twist. No recycled plots.
 - Original only: never borrow characters, looks, names, catchphrases or jokes from jamaicanbruno, bob.figures.it.out or anyone else.
 - First line is 10 words or fewer and states the absurd situation. Short sentences. Nothing cruel to Clive.
-- Captions sound like Dave typed them. Exactly 5 hashtags. Videos carry the AI label on both platforms.
+- Captions sound like Dave typed them. Exactly 5 hashtags. `yt_title` has no hashtags. Videos carry the AI label on both platforms.
 
 ## How it works
 - `episodes/<id>/script.json`: lines (shot, who, text, gap, `fx`, `hush` = music stops, `say` = spoken differently), hook card, caption.
@@ -29,4 +29,4 @@ between what he says and what we see. Dave is kind and tired. Jess is Dave's gir
 
 ## Setup
 `npm ci`, `pip install -r requirements.txt`, ffmpeg. To record voices as well: `requirements-voices.txt`.
-Repo secret `UPLOAD_POST_API_KEY`; repo variables `UPLOAD_POST_USER` (this show's own profile), `PLATFORMS` (`tiktok`, `instagram` or `tiktok,instagram`; default TikTok only) and `POSTING_ENABLED`.
+Repo secret `UPLOAD_POST_API_KEY`; repo variables `UPLOAD_POST_USER` (this show's own profile), `PLATFORMS` (default `tiktok,youtube`; Instagram banned the account on 30 Dec 2026, so it's off) and `POSTING_ENABLED`.

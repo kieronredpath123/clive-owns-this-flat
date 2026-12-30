@@ -28,6 +28,7 @@ between what he says and what we see. Dave is kind and tired. Jess is Dave's gir
   to re-record it. Kieron picked Clive's voice ("voice C": Chatterbox Turbo reading as `engine/voices/clive.flac`): don't change it.
 - `engine/sound.py <id>`: mixes voices, music and effects, and sets the timing. `engine/render.js <id>`: the video, or
   `engine/render.js <id> stills 1,5,20` for check frames. Always look at stills of every shot before a full render.
+- GitHub renders slowly (over 20 minutes), so push the finished `video.mp4` as the only file on a branch `renders/<id>` and the workflow posts that one.
 - Workflow `episode`: run by hand to render; tick `post` to post it too; its daily run posts the next approved episode.
 
 ## Setup

@@ -1,0 +1,214 @@
+{
+ "title": "Gary",
+ "card": [
+  "WHY YOUR CAT",
+  "SCREAMS AT 3AM"
+ ],
+ "approved": false,
+ "yt_title": "Why your cat screams at the wall at 3am",
+ "caption": "so that's what he's looking at",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "funny",
+  "animation",
+  "ghost"
+ ],
+ "highlight": [
+  "wall",
+  "mental",
+  "gary",
+  "ghost",
+  "rent",
+  "nothing",
+  "pillow",
+  "notice",
+  "cold",
+  "dead",
+  "face",
+  "three",
+  "key",
+  "landlord",
+  "no",
+  "penny",
+  "sick",
+  "professional",
+  "bills",
+  "two",
+  "deposit"
+ ],
+ "lines": [
+  {
+   "shot": "wall",
+   "who": "clive",
+   "text": "Every night at three, I scream at a wall.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "yowl",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shot": "mental",
+   "who": "clive",
+   "text": "Dave thinks I'm mental. That's because Dave can't see Gary.",
+   "gap": 0.2
+  },
+  {
+   "shot": "gary",
+   "who": "clive",
+   "text": "Gary's a ghost. He died in nineteen eighty-seven. He has not paid rent since.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "pop",
+     0
+    ]
+   ]
+  },
+  {
+   "shot": "nothing",
+   "who": "dave",
+   "text": "Clive. There's nothing there, mate.",
+   "gap": 0.2
+  },
+  {
+   "shot": "pillow",
+   "who": "clive",
+   "text": "Nothing there? He's sitting on your pillow, Dave.",
+   "gap": 0.25
+  },
+  {
+   "shot": "evening",
+   "who": "gary",
+   "text": "Evening.",
+   "gap": 0.4,
+   "hush": true
+  },
+  {
+   "shot": "notice",
+   "who": "clive",
+   "text": "So I served him notice. My paw went straight through his chest.",
+   "gap": 0.15
+  },
+  {
+   "shot": "cold",
+   "who": "gary",
+   "text": "Ooh. That's cold, that.",
+   "gap": 0.2
+  },
+  {
+   "shot": "dead",
+   "who": "clive",
+   "text": "He says he can't move out, because he's dead. We've all got something going on, Gary.",
+   "gap": 0.25
+  },
+  {
+   "shot": "chase",
+   "who": "clive",
+   "text": "So I chased him. Down the hall. Over the sofa. Across Dave's face.",
+   "gap": 0.12,
+   "fx": [
+    [
+     "thud",
+     3.6
+    ]
+   ]
+  },
+  {
+   "shot": "ow",
+   "who": "dave",
+   "text": "Ow! Clive! It's three in the morning!",
+   "gap": 0.15
+  },
+  {
+   "shot": "rent",
+   "who": "clive",
+   "text": "I'm collecting rent, Dave!",
+   "gap": 0.2
+  },
+  {
+   "shot": "through",
+   "who": "clive",
+   "text": "Gary ran through the wall. I also ran at the wall.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "thud",
+     3.0
+    ]
+   ]
+  },
+  {
+   "shot": "good",
+   "who": "clive",
+   "text": "It's a very good wall.",
+   "gap": 0.3
+  },
+  {
+   "shot": "sit",
+   "who": "clive",
+   "text": "So we sat down. Both knackered. And I said, Gary, who even gave you a key?",
+   "gap": 0.2
+  },
+  {
+   "shot": "bought",
+   "who": "gary",
+   "text": "A key? I bought the place, mate. Nineteen seventy-one. I'm the landlord.",
+   "gap": 0.6,
+   "hush": true
+  },
+  {
+   "shot": "no",
+   "who": "clive",
+   "text": "Oh no.",
+   "gap": 0.45,
+   "hush": true
+  },
+  {
+   "shot": "six",
+   "who": "clive",
+   "text": "Six years I've lived here. I have never paid this man a penny. I've been sick in every room he owns.",
+   "gap": 0.2
+  },
+  {
+   "shot": "owe",
+   "who": "gary",
+   "text": "So that's six years' rent you owe me, then.",
+   "gap": 0.3
+  },
+  {
+   "shot": "pro",
+   "who": "clive",
+   "text": "I looked at Gary. I looked at Dave. And I did what any professional would do.",
+   "gap": 0.2
+  },
+  {
+   "shot": "bills",
+   "who": "clive",
+   "text": "I said, it's his name on the bills.",
+   "gap": 0.35
+  },
+  {
+   "shot": "two",
+   "who": "clive",
+   "text": "So now there's two of us. Every night. Three o'clock. One on each side of the bed.",
+   "gap": 0.3
+  },
+  {
+   "shot": "freezing",
+   "who": "dave",
+   "text": "Clive? Why's it so cold in here?",
+   "gap": 0.35,
+   "hush": true
+  },
+  {
+   "shot": "deposit",
+   "who": "gary",
+   "text": "Tell him it's coming out of his deposit.",
+   "gap": 0.8
+  }
+ ]
+}

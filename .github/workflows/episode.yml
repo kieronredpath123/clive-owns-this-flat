@@ -1,12 +1,16 @@
 name: episode
-# By hand: renders the episode you name and keeps the MP4 as an artifact. Never posts.
-# Daily: renders and posts the next approved episode, but only once POSTING_ENABLED is "true".
+# By hand: renders the episode you name and keeps the MP4 as an artifact. Posts it only if "post" is ticked and it is approved.
+# Daily: renders and posts the next approved episode. Set the repo variable POSTING_ENABLED to "false" to stop it.
 on:
   workflow_dispatch:
     inputs:
       episode:
         description: "Episode folder to render, e.g. 001-business-trip"
         required: true
+      post:
+        description: "Also post it (only works on approved episodes)"
+        type: boolean
+        default: false
   schedule:
     - cron: "10 17 * * *"
 permissions:
@@ -16,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   episode:
-    if: github.event_name == 'workflow_dispatch' || vars.POSTING_ENABLED == 'true'
+    if: github.event_name == 'workflow_dispatch' || vars.POSTING_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -46,7 +50,7 @@ jobs:
         if: steps.pick.outputs.ep != ''
         with: { name: "${{ steps.pick.outputs.ep }}", path: "out/*/video.mp4", retention-days: 14 }
       - name: Post
-        if: github.event_name == 'schedule' && steps.pick.outputs.ep != ''
+        if: (github.event_name == 'schedule' || inputs.post) && steps.pick.outputs.ep != ''
         env:
           EP: ${{ steps.pick.outputs.ep }}
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
@@ -54,7 +58,7 @@ jobs:
           PLATFORMS: ${{ vars.PLATFORMS }}
         run: python engine/post.py send "$EP"
       - name: Save the post log
-        if: always() && github.event_name == 'schedule' && steps.pick.outputs.ep != ''
+        if: always() && (github.event_name == 'schedule' || inputs.post) && steps.pick.outputs.ep != ''
         run: |
           [ -f posted.json ] || exit 0
           git config user.name clive-bot

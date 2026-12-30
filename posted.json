@@ -1,0 +1,17 @@
+{
+ "001-business-trip": {
+  "at": "2026-12-30T19:13:17+00:00",
+  "status": "partly posted",
+  "platforms": [
+   "tiktok",
+   "youtube"
+  ],
+  "request_id": "32e8c1d8c0cc4f7498b31793d66e2788",
+  "urls": {
+   "tiktok": "https://www.tiktok.com/@clivethecat1/video/7725176963597389089"
+  },
+  "errors": {
+   "youtube": "YouTube's daily upload limit for Upload-Post's Google Cloud project has been reached. It's a temporary YouTube limit on our side, not a limit of your channel or account. It resets at midnight Pacific Time (2026-12-31 08:00 UTC). All Upload-Post customers share it and raising it depends on YouTube: we are already asking them. Details: https://docs.upload-post.com/guides/youtube-upload-limit - Retrying before then fails again: send the post again after that time. Learn more: https://docs.upload-post.com/resources/common-errors."
+  }
+ }
+}

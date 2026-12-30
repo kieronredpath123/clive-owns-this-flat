@@ -1,10 +1,10 @@
-"""Post the next approved episode to TikTok through Upload-Post.
+"""Post the next approved episode to TikTok and Instagram through Upload-Post.
 
 python engine/post.py next         prints the next approved, unposted, animated episode (nothing if none)
 python engine/post.py send <id>    posts out/<id>/video.mp4 and records it in posted.json
 
 Needs UPLOAD_POST_API_KEY and UPLOAD_POST_USER (the new account's own Upload-Post profile,
-never FinShorts' profile). An episode is only ever posted when Kieron has approved it.
+never FinShorts' profile). PLATFORMS picks where: "tiktok", "instagram" or both with a comma. An episode is only ever posted when Kieron has approved it.
 """
 import json
 import os
@@ -48,11 +48,16 @@ def send(ep):
     if ep in posted():
         sys.exit(f"{ep} was already posted")
     headers = {"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}
-    data = [("user", os.environ["UPLOAD_POST_USER"]), ("platform[]", "tiktok"),
+    platforms = [p.strip() for p in (os.environ.get("PLATFORMS") or "tiktok").split(",") if p.strip()]
+    if not platforms or set(platforms) - {"tiktok", "instagram"}:
+        sys.exit(f"PLATFORMS must be tiktok and/or instagram, not {platforms}")
+    data = [("user", os.environ["UPLOAD_POST_USER"]), *[("platform[]", p) for p in platforms],
             ("title", s["caption"] + " " + " ".join("#" + h for h in s["hashtags"])),
             ("privacy_level", "PUBLIC_TO_EVERYONE"), ("is_aigc", "true"),
             ("disable_duet", "false"), ("disable_stitch", "false"), ("disable_comment", "false"),
             ("cover_timestamp", "1000"), ("async_upload", "true")]
+    if "instagram" in platforms:
+        data += [("media_type", "REELS"), ("is_ai_generated", "true"), ("thumb_offset", "1000")]
     with open(ROOT / "out" / ep / "video.mp4", "rb") as f:
         r = requests.post(f"{API}/upload", headers={**headers, "Idempotency-Key": f"clive-{ep}"}, data=data,
                           files={"video": (f"{ep}.mp4", f, "video/mp4")}, timeout=600)
@@ -60,16 +65,19 @@ def send(ep):
         sys.exit(f"Upload-Post refused {ep}: HTTP {r.status_code}")
     req = r.json().get("request_id")
     # recorded before waiting, so a timeout can never lead to a second post
-    record(ep, status="submitted", request_id=req)
+    record(ep, status="submitted", platforms=platforms, request_id=req)
     for _ in range(40):
         time.sleep(15)
         body = requests.get(f"{API}/uploadposts/status", headers=headers, params={"request_id": req}, timeout=30).json()
         if body.get("status") in ("completed", "failed"):
-            res = (body.get("results") or [{}])[0]
-            record(ep, status="posted" if res.get("success") else "failed", request_id=req,
-                   url=res.get("post_url"), error=res.get("error_message"))
-            print(ep, "posted" if res.get("success") else f"failed: {res.get('error_message')}")
-            return 0 if res.get("success") else 1
+            results = {x.get("platform"): x for x in body.get("results") or []}
+            ok = [p for p in platforms if results.get(p, {}).get("success")]
+            status = "posted" if ok == platforms else "partly posted" if ok else "failed"
+            record(ep, status=status, platforms=platforms, request_id=req,
+                   urls={p: results[p].get("post_url") for p in ok},
+                   errors={p: results.get(p, {}).get("error_message") or "no result" for p in platforms if p not in ok})
+            print(ep, status, "" if ok == platforms else posted()[ep]["errors"])
+            return 0 if ok == platforms else 1
     print(ep, "still processing at Upload-Post; check it by hand")
     return 1
 

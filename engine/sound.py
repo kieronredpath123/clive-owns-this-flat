@@ -44,6 +44,13 @@ def pauses(a, shortest=.14):
     return [[round(float(x), 2), round(float(y), 2)] for x, y in edges if y - x >= shortest and x > 0 and y < len(a) / SR - .1]
 
 
+def mouth(a):
+    """How open the speaker's mouth is, 0 to 1, 24 times a second."""
+    n = SR // 24
+    level = np.sqrt(np.mean(np.pad(a, (0, -len(a) % n)).reshape(-1, n) ** 2, axis=1))
+    return [round(float(x), 2) for x in np.clip(level / np.percentile(level, 92), 0, 1)]
+
+
 def put(buf, t, x):
     i = int(t * SR)
     buf[i:i + len(x)] += x[:max(0, len(buf) - i)]
@@ -111,7 +118,7 @@ def build(ep):
         a, gap = speak(ep, line), line.get("gap", .12)
         d = len(a) / SR
         timing.append({"shot": line["shot"], "who": line["who"], "text": line["text"], "t": round(t, 3), "d": round(d, 3), "g": gap,
-                       "pauses": pauses(a)})
+                       "pauses": pauses(a), "mouth": mouth(a)})
         cues += [(name, t + at) for name, at in line.get("fx", [])]
         if line.get("hush"):
             hush.append((t - .3, t + d + gap))

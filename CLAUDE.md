@@ -6,10 +6,12 @@ Upload-Post profile, scripts or state.
 ## The show
 Clive is a grey London cat in a red tie who believes he owns the flat and that Dave, his owner, is the tenant.
 Everything is told by Clive, deadpan, in landlord language (rent, deposits, clauses, inspections). The joke is always the gap
-between what he says and what we see. Dave is kind and tired. Jess is Dave's girlfriend.
+between what he says and what we see. Jess is Dave's girlfriend.
+
+Saga (Kieron, 30 Dec 2026), from `008-reggie` on: Dave brings home Reggie from the shelter, a smooth, quick-witted ginger cat with an African American voice. Dave is petty and mean to them (broom, diet, lock on the fridge) and the two cats go on side quests to get even. Laughs come from Reggie's confidence and the schemes, never from his accent. Each episode has its own plan and ending, and the last line sets up the next. In conversations give the speaker `mouth:.95*talk('reggie')` so the lips move.
 
 ## Rules
-- Kieron approves every episode. Only Kieron's yes turns `"approved": false` into `true` in its `script.json`.
+- Kieron told us to start posting and choose the stories ourselves (30 Dec 2026). Show him each finished episode before it goes out; if he objects, it doesn't. Only then turn `"approved": false` into `true` in its `script.json`.
 - Kieron said to start posting on 30 Dec 2026. The daily run posts the next approved episode; the repo variable `POSTING_ENABLED` = `false` stops it.
 - This repo is public (free Actions): no keys, emails or private details in files or logs.
 - Over 61 seconds (TikTok only pays for videos longer than a minute). One episode a day at most.
@@ -29,7 +31,7 @@ between what he says and what we see. Dave is kind and tired. Jess is Dave's gir
 - `engine/sound.py <id>`: mixes voices, music and effects, and sets the timing. `engine/render.js <id>`: the video, or
   `engine/render.js <id> stills 1,5,20` for check frames. Always look at stills of every shot before a full render.
 - GitHub renders slowly (over 20 minutes), so push the finished `video.mp4` as the only file on a branch `renders/<id>` and the workflow posts that one.
-- Workflow `episode`: run by hand to render; tick `post` to post it too; its daily run posts the next approved episode.
+- Workflow `episode`: run by hand to render; tick `post` to post it too; its daily runs post the next approved episode: YouTube uploads at 09:20 UTC and goes public at 17:30, TikTok goes at 17:10 UTC.
 
 ## Setup
 `npm ci`, `pip install -r requirements.txt`, ffmpeg. To record voices as well: `requirements-voices.txt`.

@@ -30,10 +30,25 @@ def script(ep):
     return json.loads((ROOT / "episodes" / ep / "script.json").read_text())
 
 
+def wanted():
+    """Platforms for this run: PLATFORMS, or only the ones in ONLY when that is set."""
+    names = [p.strip() for p in (os.environ.get("PLATFORMS") or "tiktok,youtube").split(",") if p.strip()]
+    if not names or set(names) - {"tiktok", "youtube", "instagram"}:
+        sys.exit(f"PLATFORMS must be from tiktok, youtube, instagram, not {names}")
+    only = os.environ.get("ONLY", "").strip()
+    return [p for p in names if not only or p == only]
+
+
+def left(ep):
+    """Platforms this episode still has to go to. One we never heard back about counts as posted, so nothing goes up twice."""
+    log = posted().get(ep, {})
+    unsure = log.get("platforms", []) if log.get("status") == "submitted" else []
+    return [p for p in wanted() if p not in log.get("urls", {}) and p not in unsure]
+
+
 def next_up():
-    done = posted()
     for d in sorted((ROOT / "episodes").iterdir()):
-        if d.name not in done and (d / "shots.js").exists() and script(d.name).get("approved") is True:
+        if (d / "shots.js").exists() and script(d.name).get("approved") is True and left(d.name):
             return d.name
 
 
@@ -47,21 +62,14 @@ def send(ep):
     s = script(ep)
     if s.get("approved") is not True:
         sys.exit(f"{ep} is not approved")
-    before = posted().get(ep)
-    if before and not before.get("errors"):   # submitted with no known failure counts as posted
+    platforms, before = left(ep), posted().get(ep, {})
+    if not platforms:
         sys.exit(f"{ep} was already posted")
     user = os.environ.get("UPLOAD_POST_USER", "").strip()
     if user.lower() in ("", "default"):   # "default" is FinShorts' profile on the same Upload-Post account
         sys.exit("UPLOAD_POST_USER must be Clive's own Upload-Post profile")
     headers = {"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}
-    platforms = [p.strip() for p in (os.environ.get("PLATFORMS") or "tiktok,youtube").split(",") if p.strip()]
-    if not platforms or set(platforms) - {"tiktok", "youtube", "instagram"}:
-        sys.exit(f"PLATFORMS must be from tiktok, youtube, instagram, not {platforms}")
-    if before:   # second try: only where it failed
-        platforms = [p for p in before["errors"] if p in platforms]
-        if not platforms:
-            sys.exit(f"{ep}: nothing left to post")
-    old_urls = (before or {}).get("urls", {})
+    old_urls = before.get("urls", {})
     data = [("user", user), *[("platform[]", p) for p in platforms],
             ("title", s["caption"] + " " + " ".join("#" + h for h in s["hashtags"])),
             ("privacy_level", "PUBLIC_TO_EVERYONE"), ("is_aigc", "true"),
@@ -73,10 +81,12 @@ def send(ep):
                                          + " ".join("#" + h for h in s["hashtags"])),
                  ("containsSyntheticMedia", "true"), ("selfDeclaredMadeForKids", "false")]
         data += [("tags[]", h) for h in s["hashtags"]]
+        if os.environ.get("YOUTUBE_AT"):   # e.g. 17:30 (UTC) today: uploads now, YouTube makes it public then
+            data.append(("youtube_publish_at", f"{datetime.now(timezone.utc):%Y-%m-%d}T{os.environ['YOUTUBE_AT']}:00Z"))
     if "instagram" in platforms:
         data += [("media_type", "REELS"), ("is_ai_generated", "true"), ("thumb_offset", "1000")]
     with open(ROOT / "out" / ep / "video.mp4", "rb") as f:
-        r = requests.post(f"{API}/upload", headers={**headers, "Idempotency-Key": f"clive-{ep}-{'-'.join(platforms)}-{(before or {}).get('request_id', 'first')}"}, data=data,
+        r = requests.post(f"{API}/upload", headers={**headers, "Idempotency-Key": f"clive-{ep}-{'-'.join(platforms)}-{before.get('request_id', 'first')}"}, data=data,
                           files={"video": (f"{ep}.mp4", f, "video/mp4")}, timeout=600)
     if r.status_code >= 400:
         try:

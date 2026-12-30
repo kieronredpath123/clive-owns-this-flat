@@ -12,7 +12,8 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "10 17 * * *"
+    - cron: "20 9 * * *"    # YouTube: uploaded in the morning, because Upload-Post's shared YouTube limit runs out later on; public at 17:30 UTC
+    - cron: "10 17 * * *"   # everything that is still to post
 permissions:
   contents: write
 concurrency:
@@ -25,6 +26,9 @@ jobs:
     timeout-minutes: 90
     env:
       ASKED: ${{ inputs.episode }}
+      PLATFORMS: ${{ vars.PLATFORMS }}
+      ONLY: ${{ github.event.schedule == '20 9 * * *' && 'youtube' || '' }}
+      YOUTUBE_AT: ${{ github.event.schedule == '20 9 * * *' && '17:30' || '' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -62,7 +66,6 @@ jobs:
           EP: ${{ steps.pick.outputs.ep }}
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER || 'Clivethecat' }}
-          PLATFORMS: ${{ vars.PLATFORMS }}
         run: python engine/post.py send "$EP"
       - name: Save the post log
         if: always() && (github.event_name == 'schedule' || inputs.post) && steps.pick.outputs.ep != ''

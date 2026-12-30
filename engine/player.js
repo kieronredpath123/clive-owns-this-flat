@@ -4,6 +4,7 @@ const id=new URLSearchParams(location.search).get('ep');
 const SC=await(await fetch(`/episodes/${id}/script.json`)).json();
 const EV=await(await fetch(`/out/${id}/timing.json`)).json();
 const EP=await import(`/episodes/${id}/shots.js`);
+let mouthNow=()=>0;kit.talk=who=>mouthNow(who);   // talk('dave') = how open Dave's mouth should be right now
 const SH=EP.default(kit);
 // ---------- timeline
 const shots=[];EV.forEach((e,i)=>{const end=i+1<EV.length?EV[i+1].t:e.t+e.d+e.g;const n=i&&EV[i-1].shot==e.shot?1:0;shots.push({...e,end,n})});
@@ -20,7 +21,7 @@ function wordTimes(s,w){
 const chunk=shots.map(s=>{const w=s.text.split(' ').filter(x=>x!='...'),at=wordTimes(s,w);let out=[],cur=[];
   w.forEach((x,i)=>{cur.push({x,a:at[i]});const nx=w[i+1];if(!nx||/[.!?,]$/.test(x)||cur.map(q=>q.x).join(' ').length+nx.length>15){out.push(cur);cur=[]}});return out});
 const O=document.getElementById('o').getContext('2d');
-window.draw=g=>{let i=shots.findLastIndex(s=>g>=s.t-(s.n?0:.06));i=Math.max(0,i);const s=shots[i];kit.all.forEach(o=>o.visible=false);kit.thermo.rotation.set(0,0,0);kit.carrier.door.rotation.y=0;kit.chunks.scale.setScalar(1);
+window.draw=g=>{let i=shots.findLastIndex(s=>g>=s.t-(s.n?0:.06));i=Math.max(0,i);const s=shots[i];mouthNow=who=>s.who==who?s.mouth?.[Math.floor((g-s.t)*24)]??0:0;kit.all.forEach(o=>o.visible=false);kit.thermo.rotation.set(0,0,0);kit.carrier.door.rotation.y=0;kit.chunks.scale.setScalar(1);
  const n=EP.night?.includes(s.shot);hemi.intensity=n?1.15:1.9;hemi.color.set(n?0xc3cbee:0xfff4e4);sun.intensity=n?1.5:2.6;sun.color.set(n?0xd5dcff:0xfff0d8);
  const t=Math.max(0,g-s.t);S.background=new kit.T.Color(0x2a3042);view.wide=EP.wide?.[s.shot]??0;SH[s.shot](t,t/(s.end-s.t),g,s.n);R.render(S,cam);O.drawImage(R.domElement,0,0);
  // captions

@@ -1,8 +1,8 @@
 // Reusable cast, props, rooms and camera helpers. Episodes get all of this as `kit`.
 import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-// ?look=2 is the glossy toy look: shiny vinyl surfaces, big wet eyes with coloured irises, a pink rim light and richer colour
-const NEW=new URLSearchParams(location.search).get('look')=='2';
+// The glossy toy look (Kieron chose it 30 Dec; LOOK=1 gives the old flat look): shiny vinyl surfaces, big wet eyes with coloured irises, a pink rim light and richer colour
+const NEW=new URLSearchParams(location.search).get('look')!='1';
 const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(1080,1920,false);
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(35,1080/1920,.1,60);

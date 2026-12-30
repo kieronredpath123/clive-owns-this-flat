@@ -23,7 +23,7 @@ Saga (Kieron, 30 Dec 2026), from `008-reggie` on: Dave brings home Reggie from t
 - Captions sound like Dave typed them. Exactly 5 hashtags. `yt_title` has no hashtags. Videos carry the AI label on both platforms.
 
 ## How it works
-- `episodes/<id>/script.json`: lines (shot, who, text, gap, `fx`, `hush` = music stops, `say` = spoken differently), hook card, caption.
+- `episodes/<id>/script.json`: `date` (the day it goes out; give every approved episode one, a day apart), lines (shot, who, text, gap, `fx`, `hush` = music stops, `say` = spoken differently), hook card, caption.
 - `episodes/<id>/shots.js`: one function per shot id. An episode without it is written but not animated yet.
 - `engine/stage.js`: reusable cast, props, rooms, camera. Add new props and rooms here.
 - `engine/voices.py <id>`: records new or changed lines (free) into `episodes/<id>/voice/`; commit them. Add `"take": 2` to a line

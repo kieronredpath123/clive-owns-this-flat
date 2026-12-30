@@ -46,9 +46,14 @@ def left(ep):
     return [p for p in wanted() if p not in log.get("urls", {}) and p not in unsure]
 
 
+def due(ep):
+    """An episode's `date` (YYYY-MM-DD) is the first day it may go out, so episodes made ahead still go one a day."""
+    return script(ep).get("date", "") <= f"{datetime.now(timezone.utc):%Y-%m-%d}"
+
+
 def next_up():
     for d in sorted((ROOT / "episodes").iterdir()):
-        if (d / "shots.js").exists() and script(d.name).get("approved") is True and left(d.name):
+        if (d / "shots.js").exists() and script(d.name).get("approved") is True and due(d.name) and left(d.name):
             return d.name
 
 
@@ -62,6 +67,8 @@ def send(ep):
     s = script(ep)
     if s.get("approved") is not True:
         sys.exit(f"{ep} is not approved")
+    if not due(ep):
+        sys.exit(f"{ep} is not due until {s['date']}")
     platforms, before = left(ep), posted().get(ep, {})
     if not platforms:
         sys.exit(f"{ep} was already posted")

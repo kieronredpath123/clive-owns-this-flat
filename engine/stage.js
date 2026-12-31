@@ -75,7 +75,9 @@ function person(o){const g=G(),p={g};const{skin,top,leg,hair}=o;
   const bl=((t+2)%2.7)<.1?.1:1;for(const e of p.eyes){e.u.position.set(look[0]*.05,look[1]*.05,0);e.u.parent.scale.y=bl;e.b.rotation.z=1.57+e.s*brow*.4;e.b.position.y=.23+(o.up??0)*.06}
   p.mouth.scale.set(.09+smile*.05,.014+mouth*.07,.03);
   [l,r].forEach((v,i)=>{const q=p.arm[i];q.a.rotation.set(v[0],0,q.s*v[1]);q.f.rotation.set(-v[2],0,0)})};
- p.at=(x,y,z,r=0,s=1)=>{g.visible=true;g.position.set(x,y,z);g.rotation.set(0,r,0);g.scale.setScalar(s)};return p}
+ p.at=(x,y,z,r=0,s=1)=>{g.visible=true;g.position.set(x,y,z);g.rotation.set(0,r,0);g.scale.setScalar(s)};
+ // lie on the back, feet at x, head towards +x, face up; y is the surface he lies on
+ p.lie=(x,y,z)=>{g.visible=true;g.scale.setScalar(1);g.position.set(x,y+.3,z);g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,0,1),new T.Vector3(1,0,0),new T.Vector3(0,1,0)))};p.shut=()=>{for(const e of p.eyes)e.u.parent.scale.y=.07};return p}
 const C=cat(),R2=cat({fur:0xd98a45,dark:0x9c5423,eye:0xbfe3a0,iris:0x58c26a,brows:0x6b3518,scarf:0x1f8f8a}),D=person({skin:0xeab794,top:0x3f7f6b,leg:0x3d4a6b,hair:0x6b3f26,shoe:0xe9e3d6}),Dn=person({skin:0xeab794,top:0xeab794,leg:0xeab794,hair:0x6b3f26,shoe:0xeab794}),V=person({skin:0x9a6242,top:0x5aa9c4,leg:0x5aa9c4,hair:0x231a1c,shoe:0xffffff,bun:1,fore:0x9a6242,hand:0x8f7fd6});
 // ---------- props
 const mk=f=>{const g=G();f(g);return g};
@@ -113,6 +115,24 @@ const duck=mk(g=>{add(g,sph,0xf7d038,0,.22,0,.3,.22,.24);add(g,sph,0xf7d038,.16,
 const tap=mk(g=>{const m=M(0xc4ccd4,.25);add(g,rbox(1.5,.03,.9,.03),0x9aa7b3,0,.02,0);add(g,cyl,m,0,.1,-.3,.09,.2,.09);add(g,cap(.05,.6),m,0,.5,-.3);add(g,cap(.05,.4),m,0,.82,-.08).rotation.x=1.57;add(g,cap(.045,.1),m,0,.76,.14);
  for(const[n,x,c]of[['hot',-.32,0xd63f3a],['coldh',.32,0x2f6fc9]]){const h=g[n]=G(g,x,.14,-.3);add(h,cyl,c,0,.06,0,.1,.1,.1);add(h,cap(.03,.22),c,0,.12,.12).rotation.x=1.57}
  g.water=add(g,cyl,new T.MeshStandardMaterial({color:0x8fd3ff,transparent:true,opacity:.75}),0,.38,.14,.035,.68,.035);g.water.castShadow=false});
+// Dave's phone: phone.show('lock'|'open'|'search'|'two'|'lots'|'bought') picks the screen. It stands upright by default; phone.k.rotation.x=-1.57 lays it flat, screen up (its middle then sits .03*scale above the surface).
+const phone=mk(g=>{const k=g.k=G(g);add(k,rbox(.56,1.08,.06,.05),M(0x20242e,.3),0,0,0);const scr=add(k,new T.PlaneGeometry(.5,1.0),new T.MeshBasicMaterial(),0,0,.034);scr.castShadow=false;
+ const S2={},mkS=(n,f)=>{const m=text(500,1000,(x,w,h)=>{x.fillStyle='#f6f7fb';x.fillRect(0,0,w,h);x.textAlign='center';f(x,w,h)});S2[n]=new T.MeshBasicMaterial({map:m.map,toneMapped:false})};
+ const T2=(x,t,y,sz,c='#1b2030',wt=900)=>{x.fillStyle=c;x.font=`${wt} ${sz}px ${F}`;x.fillText(t,250,y,460)},btn=(x,t,y,c)=>{x.fillStyle=c;x.beginPath();x.roundRect(50,y,400,120,60);x.fill();T2(x,t,y+82,64,'#fff')};
+ const tinPic=(x,y)=>{x.fillStyle='#16305c';x.beginPath();x.roundRect(150,y,200,150,22);x.fill();x.fillStyle='#e8b23a';x.fillRect(150,y+14,200,16);x.fillRect(150,y+120,200,16);T2(x,'TUNA',y+98,58,'#fff')};
+ mkS('lock',(x,w,h)=>{x.fillStyle='#1b2340';x.fillRect(0,0,w,h);T2(x,'23:47',330,150,'#fff');T2(x,'Look at phone',520,52,'#aeb8dc',700);T2(x,'to unlock',585,52,'#aeb8dc',700);x.strokeStyle='#fff';x.lineWidth=14;x.beginPath();x.arc(250,760,46,3.14,0);x.stroke();x.fillStyle='#fff';x.beginPath();x.roundRect(185,760,130,100,18);x.fill()});
+ mkS('open',(x,w,h)=>{x.fillStyle='#1f8f5a';x.fillRect(0,0,w,h);x.strokeStyle='#fff';x.lineWidth=40;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(150,430);x.lineTo(225,510);x.lineTo(360,350);x.stroke();T2(x,'Hello, Dave',700,74,'#fff')});
+ mkS('search',(x,w,h)=>{x.fillStyle='#fff';x.beginPath();x.roundRect(30,90,440,110,55);x.fill();x.strokeStyle='#c9cfdd';x.lineWidth=6;x.stroke();T2(x,'tuna',168,72);tinPic(x,300);T2(x,'Posh Tuna',560,72);T2(x,'£6.50 a tin',640,56,'#56607a',700);btn(x,'Add',760,'#2f6fc9')});
+ mkS('two',(x,w,h)=>{T2(x,'Basket',150,72);tinPic(x,230);T2(x,'Posh Tuna',480,64);T2(x,'How many?',600,52,'#56607a',700);T2(x,'2',760,170,'#c92f45');btn(x,'Buy now',830,'#1f8f5a')});
+ mkS('lots',(x,w,h)=>{T2(x,'Basket',150,72);tinPic(x,230);T2(x,'Posh Tuna',480,64);T2(x,'How many?',600,52,'#56607a',700);T2(x,'200',760,170,'#c92f45');btn(x,'Buy now',830,'#1f8f5a')});
+ mkS('bought',(x,w,h)=>{x.fillStyle='#1f8f5a';x.fillRect(0,0,w,h);x.strokeStyle='#fff';x.lineWidth=40;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(150,300);x.lineTo(225,380);x.lineTo(360,220);x.stroke();T2(x,'Order placed',560,70,'#fff');T2(x,'200 tins',680,96,'#fff');T2(x,'Arrives tomorrow',790,52,'#d7f5e4',700)});
+ g.show=n=>{scr.material=S2[n]};g.show('lock')});
+// the tuna delivery: five boxes stacked against the hall wall, one open on the floor with tins in it
+const tuna=mk(g=>{const lab=text(600,400,(x,w,h)=>{x.fillStyle='#c99a63';x.fillRect(0,0,w,h);x.fillStyle='#16305c';x.fillRect(0,40,w,150);x.fillStyle='#fff';x.textAlign='center';x.font=`900 110px ${F}`;x.fillText('POSH TUNA',w/2,155,560);x.fillStyle='#3a2716';x.font=`900 84px ${F}`;x.fillText('40 TINS',w/2,300)});
+ const crate=(x,y,z,r=0)=>{const c=G(g,x,y,z);c.rotation.y=r;add(c,rbox(1.3,.9,1.0,.03),0xc99a63,0,.45,0);add(c,new T.PlaneGeometry(1.2,.8),lab,0,.45,.505).castShadow=false;add(c,rbox(1.32,.02,.16,.005),0xe8d8b8,0,.905,0);return c};
+ crate(-.7,0,0);crate(.7,0,0,.04);crate(-.68,.92,0,-.05);crate(.66,.92,0,.03);crate(0,1.84,0,.06);
+ const o=G(g,.2,0,1.5);o.rotation.y=-.25;const c=0xc99a63;add(o,rbox(1.3,.06,1.0,.02),c,0,.03,0);add(o,rbox(1.3,.6,.05,.02),c,0,.33,-.48);add(o,rbox(1.3,.6,.05,.02),c,0,.33,.48);for(const s of[-1,1]){add(o,rbox(.05,.6,1.0,.02),c,s*.63,.33,0);const f=add(o,rbox(.05,.45,1.0,.02),0xb98850,s*.8,.74,0);f.rotation.z=-s*1.0}
+ const tm=tin.children[0].material,sl=M(0xd8dde4,.3);g.tins=[];for(let i=0;i<6;i++){const t=G(o,-.38+(i%3)*.38,.36,-.2+Math.floor(i/3)*.4);add(t,cyl,tm,0,0,0,.17,.3,.17);add(t,cyl,sl,0,.15,0,.175,.03,.175);g.tins.push(t)}});
 // ---------- sets
 const wall=(g,c,fl,sk)=>{add(g,rbox(14,9,.1,.01),c,0,4.4,-2.6).castShadow=false;add(g,rbox(14,.1,10,.01),fl,0,-.05,1).castShadow=false;add(g,rbox(14,.35,.1,.02),sk,0,.17,-2.5)};
 const sofa=g=>{add(g,rbox(4.4,.75,1.7,.2),0xe0a63a,0,.5,-.9);add(g,rbox(4.4,1.5,.5,.22),0xd4972b,0,1.25,-1.7);for(const s of[-1,1]){add(g,rbox(.5,1.15,1.8,.2),0xd4972b,s*2.25,.65,-.85);add(g,rbox(1.9,.28,1.5,.12),0xecb54c,s*.98,.93,-.8)}};
@@ -142,11 +162,11 @@ const bath=mk(g=>{wall(g,0xbfe0e6,0xe8e4dc,0xffffff);for(let i=-10;i<11;i++)for(
  const c=g.curtain=G(g);for(let i=0;i<19;i++)add(c,cap(.13,1.6),i%2?0x2f9c95:0x3bb3aa,-2.55+i*.215,1.52,-.95+(i%2?.05:0));
  add(g,cap(.04,1.1),M(0xc4ccd4,.3),1.55,3.6,-2.4);add(g,cyl,M(0xc4ccd4,.3),1.3,4.1,-2.15,.22,.08,.22).rotation.x=.5;add(g,rbox(1.7,.06,1.1,.04),0xf2a7b5,.9,.03,.35);
  g.steam=[];const sm=new T.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.3,roughness:1});for(let i=0;i<12;i++){const q=add(g,sph,sm,0,0,0,.5);q.castShadow=q.receiveShadow=false;g.steam.push(q)}});
-const all=[Dn.g,trousers,fkey,duck,tap,bath,R2.g,box,broom,salmon,biscuits,lock,fridge,C.g,D.g,V.g,caseP,bowl,chunks,tin,carrier,note,thermo,glove,dog,rabbit,parrot,shoes,wheel,...pops,living,kitchen,car,vetr,exam,hall];
-const put=(o,x,y,z,r=0,s=1)=>{o.visible=true;if(o.k)o.k.rotation.x=0;o.position.set(x,y,z);o.rotation.set(0,r,0);o.scale.setScalar(s)};
+const all=[phone,tuna,Dn.g,trousers,fkey,duck,tap,bath,R2.g,box,broom,salmon,biscuits,lock,fridge,C.g,D.g,V.g,caseP,bowl,chunks,tin,carrier,note,thermo,glove,dog,rabbit,parrot,shoes,wheel,...pops,living,kitchen,car,vetr,exam,hall];
+const put=(o,x,y,z,r=0,s=1)=>{o.visible=true;if(o.k)o.k.rotation.x=0;o.rotation.order='XYZ';o.position.set(x,y,z);o.rotation.set(0,r,0);o.scale.setScalar(s)};
 export const view={wide:0};const look=(p,q,f=35)=>{cam.fov=f+view.wide;cam.position.set(...p);cam.lookAt(...q);cam.updateProjectionMatrix();sun.target.position.set(q[0],q[1]*.5,0)};
 const mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
 const dolly=(p,p1,q,q1,u,f)=>look(mix(p,p1,ez(u)),mix(q,q1,ez(u)),f);
 const line=(x,a,b,c)=>{x.font=`800 ${c??60}px ${F}`;x.fillText(a,60,b)};
-export const kit={NEW,talk:()=>0,Dn,trousers,fkey,duck,tap,bath,R2,box,broom,salmon,biscuits,lock,fridge,C,D,V,caseP,bowl,chunks,tin,carrier,note,page,thermo,glove,dog,rabbit,parrot,shoes,wheel,pops,living,kitchen,car,vetr,exam,hall,T,S,M,G,add,sph,cyl,cap,rbox,text,mk,wall,all,F,cl,ez,pop,lerp,mix,put,look,dolly,line};
+export const kit={NEW,phone,tuna,talk:()=>0,Dn,trousers,fkey,duck,tap,bath,R2,box,broom,salmon,biscuits,lock,fridge,C,D,V,caseP,bowl,chunks,tin,carrier,note,page,thermo,glove,dog,rabbit,parrot,shoes,wheel,pops,living,kitchen,car,vetr,exam,hall,T,S,M,G,add,sph,cyl,cap,rbox,text,mk,wall,all,F,cl,ez,pop,lerp,mix,put,look,dolly,line};
 export {R,S,cam,hemi,sun};

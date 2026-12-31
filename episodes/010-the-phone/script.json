@@ -1,0 +1,265 @@
+{
+ "title": "The phone",
+ "card": [
+  "MY CATS UNLOCKED",
+  "MY PHONE"
+ ],
+ "approved": true,
+ "yt_title": "My cats unlocked my phone while I was asleep",
+ "caption": "check your orders if you nap near a cat",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "funny",
+  "animation",
+  "tuna"
+ ],
+ "highlight": [
+  "sofa",
+  "phone",
+  "passcode",
+  "face",
+  "borrow",
+  "breath",
+  "opened",
+  "easy",
+  "tuna",
+  "tins",
+  "two",
+  "bigger",
+  "hundred",
+  "paw",
+  "never",
+  "doorbell",
+  "asleep",
+  "witness",
+  "hall",
+  "won",
+  "open",
+  "thumbs",
+  "tomorrow",
+  "hoover"
+ ],
+ "date": "2027-01-02",
+ "rooms": {},
+ "lines": [
+  {
+   "shot": "hook",
+   "who": "clive",
+   "text": "My tenant fell asleep on my sofa. With his phone.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "thud",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "pass",
+   "who": "reggie",
+   "text": "What's the passcode?",
+   "gap": 0.15
+  },
+  {
+   "shot": "face",
+   "who": "clive",
+   "text": "There isn't one. It opens when it sees his face.",
+   "gap": 0.2
+  },
+  {
+   "shot": "borrow",
+   "who": "reggie",
+   "text": "Then we borrow his face.",
+   "gap": 0.25,
+   "say": "[chuckle] Then we borrow his face."
+  },
+  {
+   "shot": "lift",
+   "who": "clive",
+   "text": "Reggie held the phone. I held my breath.",
+   "gap": 0.3,
+   "hush": 1,
+   "fx": [
+    [
+     "ding",
+     2.6
+    ]
+   ]
+  },
+  {
+   "shot": "open",
+   "who": "clive",
+   "text": "It opened. Six years I have lived here. Nobody told me it was that easy.",
+   "gap": 0.2
+  },
+  {
+   "shot": "search",
+   "who": "reggie",
+   "text": "Okay. Shopping. Search, tuna.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "pop",
+     1.4
+    ]
+   ]
+  },
+  {
+   "shot": "many",
+   "who": "clive",
+   "text": "How many tins?",
+   "gap": 0.12
+  },
+  {
+   "shot": "mind",
+   "who": "reggie",
+   "text": "How many have you got in mind?",
+   "gap": 0.12
+  },
+  {
+   "shot": "two",
+   "who": "clive",
+   "text": "Two.",
+   "gap": 0.2,
+   "hush": 1
+  },
+  {
+   "shot": "dream",
+   "who": "reggie",
+   "text": "Clive. Dream bigger.",
+   "gap": 0.2,
+   "hush": 1
+  },
+  {
+   "shot": "hundred",
+   "who": "clive",
+   "text": "Two hundred.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "rise",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shot": "buy",
+   "who": "clive",
+   "text": "I pressed the button myself. With my own paw.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "ding",
+     1.3
+    ]
+   ]
+  },
+  {
+   "shot": "back",
+   "who": "clive",
+   "text": "Then the phone went back on his chest. We were never here.",
+   "gap": 0.3
+  },
+  {
+   "shot": "bell",
+   "who": "clive",
+   "text": "Next morning. The doorbell.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "ding",
+     1.5
+    ],
+    [
+     "ding",
+     1.8
+    ]
+   ]
+  },
+  {
+   "shot": "dave",
+   "who": "dave",
+   "text": "Two hundred tins of tuna? I didn't order any tuna.",
+   "gap": 0.2,
+   "take": 3,
+   "say": "Two hundred tins... of tuna? I didn't order any tuna."
+  },
+  {
+   "shot": "clivename",
+   "who": "dave",
+   "text": "Clive!",
+   "say": "Clive!!",
+   "gap": 0.25
+  },
+  {
+   "shot": "alibi",
+   "who": "clive",
+   "text": "I was asleep. I have a witness.",
+   "gap": 0.12
+  },
+  {
+   "shot": "witness",
+   "who": "reggie",
+   "text": "He was asleep. I watched him.",
+   "gap": 0.2
+  },
+  {
+   "shot": "stay",
+   "who": "dave",
+   "text": "Well, I can't send them back. So they can sit in the hall.",
+   "gap": 0.25
+  },
+  {
+   "shot": "won",
+   "who": "clive",
+   "text": "We won. Two hundred tins. All ours.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "rise",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "how",
+   "who": "reggie",
+   "text": "Clive. How do we open them?",
+   "gap": 0.35,
+   "hush": 1
+  },
+  {
+   "shot": "never",
+   "who": "clive",
+   "text": "I have never opened a tin in my life.",
+   "gap": 0.2,
+   "hush": 1
+  },
+  {
+   "shot": "thumbs",
+   "who": "reggie",
+   "text": "Me neither. No thumbs.",
+   "gap": 0.2,
+   "hush": 1
+  },
+  {
+   "shot": "nothumbs",
+   "who": "clive",
+   "text": "Two hundred tins. And no thumbs between us.",
+   "gap": 0.3
+  },
+  {
+   "shot": "order",
+   "who": "dave",
+   "text": "And I've ordered something to keep an eye on you two. It comes tomorrow.",
+   "gap": 0.25
+  },
+  {
+   "shot": "hoover",
+   "who": "reggie",
+   "text": "Clive. What's a robot hoover?",
+   "gap": 0.3
+  }
+ ]
+}

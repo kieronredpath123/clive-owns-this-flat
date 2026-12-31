@@ -11,5 +11,17 @@
    "youtube": "https://www.youtube.com/watch?v=mngqseMsRko"
   },
   "errors": {}
+ },
+ "008-reggie": {
+  "at": "2026-12-31T08:25:48+00:00",
+  "status": "posted",
+  "platforms": [
+   "youtube"
+  ],
+  "request_id": "8345abdedafe41aaa8ba89d56fa7850c",
+  "urls": {
+   "youtube": "Scheduled on YouTube for 2026-12-31T18:00:00Z (private until then): https://www.youtube.com/watch?v=D_2C6BvoSG0"
+  },
+  "errors": {}
  }
 }

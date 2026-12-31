@@ -33,6 +33,8 @@ jobs:
     env:
       ASKED: ${{ inputs.episode }}
       PLATFORMS: ${{ vars.PLATFORMS }}
+      EVENT: ${{ github.event_name }}
+      TIMER: ${{ github.event.schedule }}
       ONLY: ${{ inputs.only || (github.event.schedule == '20 9 * * *' && 'youtube') || '' }}
       YOUTUBE_AT: ${{ inputs.youtube_at || (github.event.schedule == '20 9 * * *' && '18:00') || '' }}
     steps:
@@ -44,6 +46,13 @@ jobs:
         id: pick
         run: |
           ep="${ASKED:-$(python engine/post.py next)}"
+          # GitHub can start a scheduled run hours late (the 09:20 one ran at 17:18 on 31 Dec). A late run must not
+          # post at the wrong time of day, so each timer only works inside its own window (UTC).
+          now=$((10#$(date -u +%H%M)))
+          if [ "$EVENT" = schedule ]; then
+            if [ "$TIMER" = "20 9 * * *" ]; then [ $now -ge 800 ] && [ $now -lt 1730 ] || ep=""; else [ $now -ge 1730 ] && [ $now -lt 2100 ] || ep=""; fi
+            [ -n "$ep" ] || echo "Started outside its time window, so nothing is posted."
+          fi
           case "$ep" in *[!a-z0-9-]*) echo "bad episode name"; exit 1;; esac
           echo "ep=$ep" >> "$GITHUB_OUTPUT"
       - name: Use the finished video if there is one

@@ -13,14 +13,15 @@
   "errors": {}
  },
  "008-reggie": {
-  "at": "2026-12-31T08:25:48+00:00",
+  "at": "2026-12-31T18:30:52+00:00",
   "status": "posted",
   "platforms": [
-   "youtube"
+   "tiktok"
   ],
-  "request_id": "8345abdedafe41aaa8ba89d56fa7850c",
+  "request_id": "399ecc936ad846f4ab4f64a692ac42a2",
   "urls": {
-   "youtube": "Scheduled on YouTube for 2026-12-31T18:00:00Z (private until then): https://www.youtube.com/watch?v=D_2C6BvoSG0"
+   "youtube": "Scheduled on YouTube for 2026-12-31T18:00:00Z (private until then): https://www.youtube.com/watch?v=D_2C6BvoSG0",
+   "tiktok": "https://www.tiktok.com/@clivethecat1/video/7725537077554679079"
   },
   "errors": {}
  }

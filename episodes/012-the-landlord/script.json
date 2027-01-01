@@ -1,0 +1,268 @@
+{
+ "title": "The real landlord",
+ "card": [
+  "THE REAL LANDLORD",
+  "CAME ROUND"
+ ],
+ "approved": true,
+ "yt_title": "My landlord found out about the cats",
+ "caption": "no pets clause. two cats. one of them wears a tie",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "funny",
+  "animation",
+  "landlord"
+ ],
+ "highlight": [
+  "inspect",
+  "landlord",
+  "paperwork",
+  "tie",
+  "he",
+  "spotless",
+  "pets",
+  "cupboard",
+  "quiet",
+  "gone",
+  "his",
+  "don't",
+  "leave",
+  "meow",
+  "cat",
+  "tie",
+  "flatmate",
+  "afternoon",
+  "robot",
+  "tuna",
+  "go",
+  "chose",
+  "us",
+  "bit",
+  "evicted",
+  "walls",
+  "rules",
+  "dave",
+  "cold",
+  "staff",
+  "bins",
+  "catnip",
+  "selling"
+ ],
+ "date": "2027-01-02",
+ "rooms": {
+  "bit": "night",
+  "evicted": "night",
+  "look": "night",
+  "cold": "night",
+  "smell": "night",
+  "what": "night",
+  "catnip": "night",
+  "afternoon": "hoover"
+ },
+ "lines": [
+  {
+   "shot": "hook",
+   "who": "clive",
+   "text": "A man is coming to inspect my flat.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "thud",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "claims",
+   "who": "clive",
+   "text": "He says he is the landlord. I am the landlord.",
+   "gap": 0.2
+  },
+  {
+   "shot": "paper",
+   "who": "reggie",
+   "text": "You got paperwork?",
+   "gap": 0.12
+  },
+  {
+   "shot": "tie",
+   "who": "clive",
+   "text": "I have a tie.",
+   "gap": 0.2,
+   "hush": 1
+  },
+  {
+   "shot": "sodoes",
+   "who": "reggie",
+   "text": "Clive. So does he.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "ding",
+     1.6
+    ],
+    [
+     "ding",
+     1.9
+    ]
+   ]
+  },
+  {
+   "shot": "arrive",
+   "who": "dave",
+   "text": "Mr Pemberton! Come in. The flat is spotless.",
+   "gap": 0.2
+  },
+  {
+   "shot": "nopets",
+   "who": "landlord",
+   "text": "The agreement says no pets, David.",
+   "gap": 0.15
+  },
+  {
+   "shot": "lie",
+   "who": "dave",
+   "text": "Pets? No. No pets here.",
+   "gap": 0.25
+  },
+  {
+   "shot": "cupboard",
+   "who": "clive",
+   "text": "My tenant hid us in the cupboard. Me. In my own cupboard.",
+   "gap": 0.2
+  },
+  {
+   "shot": "quiet",
+   "who": "reggie",
+   "text": "Stay quiet. Ten minutes and he's gone.",
+   "gap": 0.2
+  },
+  {
+   "shot": "hisflat",
+   "who": "clive",
+   "text": "Then he called it his flat. Out loud.",
+   "gap": 0.2
+  },
+  {
+   "shot": "dont",
+   "who": "reggie",
+   "text": "Clive. Don't.",
+   "gap": 0.2
+  },
+  {
+   "shot": "walked",
+   "who": "clive",
+   "text": "I walked out. I looked him in the eye. I told him to leave.",
+   "gap": 0.5,
+   "fx": [
+    [
+     "mew",
+     4.3
+    ]
+   ]
+  },
+  {
+   "shot": "meow",
+   "who": "clive",
+   "text": "It came out as a meow.",
+   "gap": 0.3,
+   "hush": 1
+  },
+  {
+   "shot": "isthat",
+   "who": "landlord",
+   "text": "David. Is that a cat? In a tie?",
+   "gap": 0.2
+  },
+  {
+   "shot": "flatmate",
+   "who": "dave",
+   "text": "He's more of a flatmate.",
+   "gap": 0.3
+  },
+  {
+   "shot": "afternoon",
+   "who": "reggie",
+   "text": "Afternoon.",
+   "gap": 0.5
+  },
+  {
+   "shot": "count",
+   "who": "landlord",
+   "text": "Two cats, a robot, and two hundred tins of tuna.",
+   "gap": 0.2
+  },
+  {
+   "shot": "choice",
+   "who": "landlord",
+   "text": "Either the cats go, or all of you go.",
+   "gap": 0.3,
+   "take": 2,
+   "say": "Either the cats go... or all of you go."
+  },
+  {
+   "shot": "chose",
+   "who": "clive",
+   "text": "Dave chose. For one proud moment, I thought he chose us.",
+   "gap": 0.3
+  },
+  {
+   "shot": "bit",
+   "who": "dave",
+   "text": "It's only for a bit, lads. Until he calms down.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "thud",
+     3.4
+    ]
+   ]
+  },
+  {
+   "shot": "evicted",
+   "who": "clive",
+   "text": "Evicted. From my own flat.",
+   "gap": 0.3,
+   "hush": 1
+  },
+  {
+   "shot": "look",
+   "who": "reggie",
+   "text": "Look around, Clive. No walls. No rules. No Dave.",
+   "gap": 0.2
+  },
+  {
+   "shot": "cold",
+   "who": "clive",
+   "text": "It is cold. And I have no staff.",
+   "gap": 0.3
+  },
+  {
+   "shot": "smell",
+   "who": "reggie",
+   "text": "You smell that? Behind the bins.",
+   "gap": 0.2
+  },
+  {
+   "shot": "what",
+   "who": "clive",
+   "text": "What is it?",
+   "gap": 0.2,
+   "hush": 1
+  },
+  {
+   "shot": "catnip",
+   "who": "reggie",
+   "text": "Catnip. And nobody round here is selling it.",
+   "gap": 0.7,
+   "fx": [
+    [
+     "rise",
+     0.1
+    ]
+   ],
+   "hush": 1
+  }
+ ]
+}

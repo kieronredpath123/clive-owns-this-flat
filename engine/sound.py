@@ -110,7 +110,7 @@ def music(n, hush, bpm=104):
 
 
 # how loud each room is; voices sit near 0.16, so these stay well under them but are still heard on a phone
-LOUD = {"flat": .016, "kitchen": .02, "bath": .028, "night": .018, "road": .025}
+LOUD = {"flat": .016, "kitchen": .02, "bath": .028, "night": .018, "road": .025, "hoover": .026}
 
 
 def lowpass(x, k):
@@ -136,6 +136,9 @@ def room(name, n):
         out += .35 * np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 31 * t) > .2) * (np.sin(2 * np.pi * .9 * t) > -.2) + .2 * np.sin(2 * np.pi * 50 * t)
     elif name == "road":     # car and street rumble
         out += lowpass(rng.normal(size=n), 400) * 9 + .35 * np.sin(2 * np.pi * 82 * t + 2 * np.sin(2 * np.pi * .3 * t))
+    elif name == "hoover":   # the robot hoover's motor whirring round the flat
+        w = rng.normal(size=n)
+        out += (lowpass(w, 8) - lowpass(w, 40)) * 3 * (1 + .12 * np.sin(2 * np.pi * .5 * t)) + .5 * np.sin(2 * np.pi * 185 * t) + .25 * np.sin(2 * np.pi * 370 * t)
     else:
         sys.exit(f"no such room: {name}")
     return out * LOUD[name] / np.sqrt(np.mean(out ** 2))

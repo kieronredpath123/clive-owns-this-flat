@@ -1,0 +1,269 @@
+{
+ "title": "The robot hoover",
+ "card": [
+  "HE BOUGHT A ROBOT",
+  "TO SPY ON MY CATS"
+ ],
+ "approved": true,
+ "yt_title": "I bought a robot hoover to spy on my cats. Big mistake",
+ "caption": "three hours of footage and not one bit of it usable",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "funny",
+  "animation",
+  "robothoover"
+ ],
+ "highlight": [
+  "enforcement",
+  "eye",
+  "blink",
+  "camera",
+  "phone",
+  "permit",
+  "price",
+  "crumbs",
+  "biscuits",
+  "eleven",
+  "nothing",
+  "us",
+  "sat",
+  "corners",
+  "fool",
+  "twice",
+  "plant",
+  "camera",
+  "sitting",
+  "bottom",
+  "hours",
+  "fault",
+  "signal",
+  "letter",
+  "landlord",
+  "opened",
+  "inspection",
+  "friday",
+  "landlord",
+  "did"
+ ],
+ "date": "2027-01-02",
+ "rooms": {
+  "patrol": "hoover",
+  "ate": "hoover",
+  "sat": "hoover",
+  "geton": "hoover",
+  "fool": "hoover",
+  "tour": "hoover",
+  "camq": "hoover"
+ },
+ "lines": [
+  {
+   "shot": "hook",
+   "who": "clive",
+   "text": "My tenant has hired an enforcement officer.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "thud",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "eye",
+   "who": "clive",
+   "text": "It is round. It has one eye. It does not blink.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "chirp",
+     1.0
+    ]
+   ]
+  },
+  {
+   "shot": "cam",
+   "who": "dave",
+   "text": "This is the robot hoover. It's got a camera. Anything you two get up to, I see it on my phone.",
+   "gap": 0.2
+  },
+  {
+   "shot": "begood",
+   "who": "dave",
+   "text": "Be good.",
+   "gap": 0.35,
+   "fx": [
+    [
+     "thud",
+     0.9
+    ]
+   ]
+  },
+  {
+   "shot": "patrol",
+   "who": "clive",
+   "text": "It patrols my hall. My hall. Without a permit.",
+   "gap": 0.2
+  },
+  {
+   "shot": "price",
+   "who": "reggie",
+   "text": "Relax. Everybody's got a price.",
+   "gap": 0.15
+  },
+  {
+   "shot": "want",
+   "who": "clive",
+   "text": "It is a hoover, Reggie. What does a hoover want?",
+   "gap": 0.12
+  },
+  {
+   "shot": "crumbq",
+   "who": "reggie",
+   "text": "Same as every hoover. Crumbs.",
+   "gap": 0.25
+  },
+  {
+   "shot": "tip",
+   "who": "clive",
+   "text": "So I tipped my biscuits on the floor. All of them.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "rustle",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "ate",
+   "who": "clive",
+   "text": "It ate for eleven minutes. It reported nothing.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "chirp",
+     2.6
+    ]
+   ]
+  },
+  {
+   "shot": "ours",
+   "who": "reggie",
+   "text": "See? Now it works for us.",
+   "gap": 0.2
+  },
+  {
+   "shot": "sat",
+   "who": "clive",
+   "text": "Then Reggie sat on it.",
+   "gap": 0.2
+  },
+  {
+   "shot": "geton",
+   "who": "reggie",
+   "text": "Clive. Get on. It does the corners.",
+   "gap": 0.2
+  },
+  {
+   "shot": "fool",
+   "who": "clive",
+   "text": "Six years I have walked this flat. Like a fool.",
+   "gap": 0.2
+  },
+  {
+   "shot": "tour",
+   "who": "clive",
+   "text": "We toured the whole property. Twice. I waved at the plant.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "rise",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shot": "camq",
+   "who": "reggie",
+   "text": "Hold on. What about the camera?",
+   "gap": 0.15
+  },
+  {
+   "shot": "sitting",
+   "who": "clive",
+   "text": "I am sitting on the camera.",
+   "gap": 0.35,
+   "hush": 1
+  },
+  {
+   "shot": "home",
+   "who": "dave",
+   "text": "Why has my phone shown me a cat's bottom for three hours?",
+   "gap": 0.25,
+   "fx": [
+    [
+     "thud",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shot": "fault",
+   "who": "clive",
+   "text": "Technical fault. Very common.",
+   "gap": 0.12
+  },
+  {
+   "shot": "signal",
+   "who": "reggie",
+   "text": "Terrible signal in this building.",
+   "gap": 0.3
+  },
+  {
+   "shot": "letter",
+   "who": "clive",
+   "text": "Then a letter came through the door. Addressed to the landlord.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "rustle",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shot": "opened",
+   "who": "clive",
+   "text": "Naturally, I opened it.",
+   "gap": 0.2
+  },
+  {
+   "shot": "says",
+   "who": "reggie",
+   "text": "What's it say?",
+   "gap": 0.15
+  },
+  {
+   "shot": "friday",
+   "who": "clive",
+   "text": "Inspection. Friday. By the landlord.",
+   "gap": 0.4,
+   "hush": 1
+  },
+  {
+   "shot": "thought",
+   "who": "reggie",
+   "text": "Clive. I thought you were the landlord.",
+   "gap": 0.45,
+   "hush": 1
+  },
+  {
+   "shot": "sodid",
+   "who": "clive",
+   "text": "So did I.",
+   "gap": 0.6,
+   "hush": 1
+  }
+ ]
+}

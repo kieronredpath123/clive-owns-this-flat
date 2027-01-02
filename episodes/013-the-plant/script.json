@@ -1,0 +1,223 @@
+{
+ "title": "The plant",
+ "card": [
+  "MY CATS FOUND",
+  "A BUSINESS"
+ ],
+ "approved": true,
+ "yt_title": "My cats got locked out for one night and came back with a business plan",
+ "caption": "he came home with a weed in his mouth and a look in his eye",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "funny",
+  "animation",
+  "catnip"
+ ],
+ "highlight": [
+  "evicted",
+  "bin",
+  "plant",
+  "rolling",
+  "giggling",
+  "public",
+  "wrong",
+  "catnip",
+  "silly",
+  "business",
+  "property",
+  "herbs",
+  "fish",
+  "leaf",
+  "hundreds",
+  "heads",
+  "rent",
+  "property",
+  "rolling",
+  "gone",
+  "cutting",
+  "weed",
+  "warm",
+  "dark",
+  "never",
+  "cupboard",
+  "nineteen"
+ ],
+ "date": "2027-01-03",
+ "rooms": {
+  "hook": "road",
+  "plant": "road",
+  "rolling": "road",
+  "whatis": "road",
+  "nip": "road",
+  "biz": "road",
+  "property": "road",
+  "pay": "road",
+  "stare": "road",
+  "math": "road",
+  "count": "road",
+  "heads": "road",
+  "vision": "road",
+  "mine": "road",
+  "door": "road"
+ },
+ "lines": [
+  {
+   "shot": "hook",
+   "who": "clive",
+   "text": "I have been evicted. I now live behind a bin.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "thud",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "plant",
+   "who": "reggie",
+   "text": "Clive. Forget the bin. Look at the plant.",
+   "gap": 0.2
+  },
+  {
+   "shot": "rolling",
+   "who": "clive",
+   "text": "Two street cats were lying under it. Rolling. Giggling. In public.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "mew",
+     2.2
+    ]
+   ]
+  },
+  {
+   "shot": "whatis",
+   "who": "clive",
+   "text": "What is wrong with them?",
+   "gap": 0.12
+  },
+  {
+   "shot": "nip",
+   "who": "reggie",
+   "text": "Nothing's wrong with them. That's catnip. Makes a cat silly for ten minutes.",
+   "gap": 0.2
+  },
+  {
+   "shot": "biz",
+   "who": "reggie",
+   "text": "And they walked all this way for it. That's not a plant, Clive. That's a business.",
+   "gap": 0.25
+  },
+  {
+   "shot": "property",
+   "who": "clive",
+   "text": "I am a property man, Reggie. I do not sell herbs.",
+   "gap": 0.25
+  },
+  {
+   "shot": "pay",
+   "who": "clive",
+   "text": "Then a third cat arrived. He put down a fish head. He took one leaf. He left.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "pop",
+     2.3
+    ]
+   ]
+  },
+  {
+   "shot": "stare",
+   "who": "clive",
+   "text": "One leaf. One fish head.",
+   "gap": 0.3,
+   "hush": 1
+  },
+  {
+   "shot": "math",
+   "who": "reggie",
+   "text": "How many leaves on that plant, Clive?",
+   "gap": 0.12
+  },
+  {
+   "shot": "count",
+   "who": "clive",
+   "text": "Hundreds.",
+   "gap": 0.15,
+   "hush": 1
+  },
+  {
+   "shot": "heads",
+   "who": "reggie",
+   "text": "So how many fish heads?",
+   "gap": 0.4,
+   "hush": 1
+  },
+  {
+   "shot": "vision",
+   "who": "clive",
+   "text": "I saw it then. Rent. But paid in fish.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "rise",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shot": "mine",
+   "who": "clive",
+   "text": "I declared the plant my property. Nobody objected. They were rolling.",
+   "gap": 0.3
+  },
+  {
+   "shot": "door",
+   "who": "dave",
+   "text": "Alright, lads. He's gone. In you come.",
+   "gap": 0.25
+  },
+  {
+   "shot": "cutting",
+   "who": "clive",
+   "text": "I did not go in empty handed. I took a cutting.",
+   "gap": 0.2
+  },
+  {
+   "shot": "weed",
+   "who": "dave",
+   "text": "What's that in your mouth? A weed? Fine. Whatever.",
+   "gap": 0.25,
+   "take": 2,
+   "say": "What is that, in your mouth? A weed? Fine. Whatever."
+  },
+  {
+   "shot": "where",
+   "who": "reggie",
+   "text": "Where are we gonna grow it?",
+   "gap": 0.15
+  },
+  {
+   "shot": "warm",
+   "who": "clive",
+   "text": "Somewhere warm. Somewhere dark. Somewhere the tenant never looks.",
+   "gap": 0.25
+  },
+  {
+   "shot": "airing",
+   "who": "reggie",
+   "text": "The airing cupboard.",
+   "gap": 0.3,
+   "hush": 1
+  },
+  {
+   "shot": "last",
+   "who": "clive",
+   "text": "He has not opened it since twenty nineteen.",
+   "gap": 0.6,
+   "hush": 1
+  }
+ ]
+}

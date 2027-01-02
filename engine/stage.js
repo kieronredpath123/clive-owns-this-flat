@@ -21,7 +21,7 @@ const F="'Inter'",cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>{x=cl(x);retur
 
 // ---------- cat
 const WH=0xf6efe4;
-function cat({fur:FUR=0x8b95a8,dark:DK=0x5a6377,eye=0xf4e9a8,iris=0xf0a92a,brows=0x3a4152,scarf}={}){const g=G(),b=G(g),c={g,b};
+function cat({fur:FUR=0x8b95a8,dark:DK=0x5a6377,eye=0xf4e9a8,iris=0xf0a92a,brows=0x3a4152,scarf,plain}={}){const g=G(),b=G(g),c={g,b};
  const bodyG=new T.LatheGeometry(new T.SplineCurve([[0,0],[.3,.01],[.44,.1],[.48,.26],[.43,.5],[.33,.74],[.22,.92],[0,.98]].map(p=>new T.Vector2(...p))).getPoints(40),40);
  add(b,bodyG,FUR);add(b,sph,WH,0,.42,.19,.28,.38,.26);
  for(const s of[-1,1]){add(b,sph,FUR,s*.36,.2,.12,.2,.24,.3);add(b,sph,WH,s*.38,.07,.38,.13,.08,.17);}
@@ -42,7 +42,7 @@ function cat({fur:FUR=0x8b95a8,dark:DK=0x5a6377,eye=0xf4e9a8,iris=0xf0a92a,brows
   const lid=add(e,new T.SphereGeometry(.142,28,14,0,7,0,Math.PI/2),new T.MeshStandardMaterial({color:DK,roughness:.8,side:T.DoubleSide}));
   const br=add(h,cap(.024,.13),brows,s*.18,.225,.36);br.rotation.z=1.57;return{s,pu,lid,br}});
  if(scarf){add(b,new T.TorusGeometry(.25,.06,12,40),scarf,0,.84,.06).rotation.x=1.35;const q=new T.Shape();q.moveTo(-.26,0);q.lineTo(.26,0);q.lineTo(0,-.36);const k=add(b,new T.ExtrudeGeometry(q,{depth:.02,bevelSize:.012,bevelThickness:.012}),scarf,0,.8,.36);k.rotation.x=-.2;for(const[x,y]of[[-.1,-.07],[.1,-.07],[0,-.18]])add(k,sph,0xffffff,x,y,.035,.022,.022,.008);c.key=G(b)}
- else{
+ else if(plain)c.key=G(b);else{
  // tie + key
  add(b,new T.TorusGeometry(.235,.035,10,40),WH,0,.84,.07).rotation.x=1.35;
  c.tie=G(b,0,.78,.34);add(c.tie,sph,0xb3263a,0,0,.02,.06,.05,.045);const tg=new T.Shape();tg.moveTo(-.035,0);tg.lineTo(.035,0);tg.lineTo(.085,-.3);tg.lineTo(0,-.4);tg.lineTo(-.085,-.3);const tm=add(c.tie,new T.ExtrudeGeometry(tg,{depth:.02,bevelSize:.01,bevelThickness:.01}),0xc92f45,0,-.03,.05);tm.rotation.x=-.12;
@@ -81,6 +81,8 @@ function person(o){const g=G(),p={g};const{skin,top,leg,hair}=o;
 const C=cat(),R2=cat({fur:0xd98a45,dark:0x9c5423,eye:0xbfe3a0,iris:0x58c26a,brows:0x6b3518,scarf:0x1f8f8a}),D=person({skin:0xeab794,top:0x3f7f6b,leg:0x3d4a6b,hair:0x6b3f26,shoe:0xe9e3d6}),Dn=person({skin:0xeab794,top:0xeab794,leg:0xeab794,hair:0x6b3f26,shoe:0xeab794}),V=person({skin:0x9a6242,top:0x5aa9c4,leg:0x5aa9c4,hair:0x231a1c,shoe:0xffffff,bun:1,fore:0x9a6242,hand:0x8f7fd6});
 // Mr Pemberton, the real landlord: grey hair, dark suit and, to Clive's horror, a red tie
 const P=person({skin:0xe3b69a,top:0x4a4f5c,leg:0x3a3f4a,hair:0xb9bcc4,shoe:0x24262c});add(P.g,sph,0xb3263a,0,2.42,.31,.07,.06,.05);{const q=new T.Shape();q.moveTo(-.04,0);q.lineTo(.04,0);q.lineTo(.1,-.5);q.lineTo(0,-.62);q.lineTo(-.1,-.5);const m=add(P.g,new T.ExtrudeGeometry(q,{depth:.02,bevelSize:.01,bevelThickness:.01}),0xc92f45,0,2.4,.325);m.rotation.x=.04}
+// street cats: no tie, no bandana
+const St=[cat({fur:0x34343e,dark:0x1c1c24,eye:0xf2e08a,brows:0x111116,plain:1}),cat({fur:0xa9794f,dark:0x6e4a2c,eye:0xcfe6a8,brows:0x4a2f1a,plain:1}),cat({fur:0xeae6df,dark:0xbdb6ab,eye:0xa8d8f0,brows:0x8a8378,plain:1})];
 // ---------- props
 const mk=f=>{const g=G();f(g);return g};
 const caseP=mk(g=>{add(g,rbox(.8,.58,.26,.08),0x9b5a34,0,.31,0);for(const x of[-.24,.24])add(g,rbox(.07,.6,.28,.02),0x5f341d,x,.31,0);add(g,new T.TorusGeometry(.1,.025,8,20,3.14),0x5f341d,0,.6,0);
@@ -178,11 +180,14 @@ const yard=mk(g=>{wall(g,0x8a5a4c,0x6b6f78,0x5a5f68);for(let j=0;j<12;j++)add(g,
  add(g,rbox(1.5,1.3,.1,.03),new T.MeshStandardMaterial({color:0xffe9a8,emissive:0xffd070,emissiveIntensity:.9}),3.3,3.6,-2.5).castShadow=false;
  for(const[x,z]of[[-1.1,-1.9],[-2.25,-1.8]]){const b=G(g,x,0,z);add(b,new T.CylinderGeometry(.55,.48,1.55,28),0x3d5a4a,0,.78,0);add(b,cyl,0x2f463a,0,1.6,0,.6,.12,.6);add(b,cap(.03,.3),0x2f463a,0,1.72,0).rotation.z=1.57}
  const n=g.nip=G(g,-1.65,0,-2.3);for(let i=0;i<16;i++){const a=i*2.4,h=1.3+.09*i;add(n,cap(.018,h),0x4f8a4a,Math.cos(a)*.25,h/2,Math.sin(a)*.1).rotation.z=Math.cos(a)*-.12;const l=add(n,sph,i%2?0x5fae5a:0x7cc46a,Math.cos(a)*.34,h+.1,Math.sin(a)*.1,.13,.2,.05);l.rotation.z=Math.cos(a)*-.5;if(i%3==0)add(n,sph,0xc9a4f0,Math.cos(a)*.3,h+.36,Math.sin(a)*.1,.06,.09,.06)}});
-const all=[yard,P.g,hoover,crumbs,letter,phone,tuna,Dn.g,trousers,fkey,duck,tap,bath,R2.g,box,broom,salmon,biscuits,lock,fridge,C.g,D.g,V.g,caseP,bowl,chunks,tin,carrier,note,thermo,glove,dog,rabbit,parrot,shoes,wheel,...pops,living,kitchen,car,vetr,exam,hall];
+// a fish head (street cat money) and a sprig of catnip. Both lie flat as built: fish on its side (its middle .09 above the ground), sprig with the stem along x
+const fish=mk(g=>{add(g,sph,M(0x8fa3b5,.3),0,0,0,.2,.15,.09);add(g,cyl,0xe9a7a0,-.17,0,0,.13,.02,.08).rotation.z=1.57;add(g,sph,0xffffff,.07,.04,.08,.045).castShadow=false;add(g,sph,M(0x15161c,.2),.08,.04,.115,.022).castShadow=false;add(g,sph,0x6f8496,.19,-.03,0,.04,.02,.06)});
+const sprig=mk(g=>{add(g,cap(.014,.5),0x4f8a4a,0,0,0).rotation.z=1.57;for(const[x,r]of[[-.2,.5],[-.05,-.5],[.12,.5],[.26,0]]){const l=add(g,sph,0x6cbf5e,x,.02,0,.1,.03,.055);l.rotation.y=r}add(g,sph,0xc9a4f0,.3,.05,0,.04)});
+const all=[fish,sprig,...St.map(c=>c.g),yard,P.g,hoover,crumbs,letter,phone,tuna,Dn.g,trousers,fkey,duck,tap,bath,R2.g,box,broom,salmon,biscuits,lock,fridge,C.g,D.g,V.g,caseP,bowl,chunks,tin,carrier,note,thermo,glove,dog,rabbit,parrot,shoes,wheel,...pops,living,kitchen,car,vetr,exam,hall];
 const put=(o,x,y,z,r=0,s=1)=>{o.visible=true;if(o.k)o.k.rotation.x=0;o.rotation.order='XYZ';o.position.set(x,y,z);o.rotation.set(0,r,0);o.scale.setScalar(s)};
 export const view={wide:0};const look=(p,q,f=35)=>{cam.fov=f+view.wide;cam.position.set(...p);cam.lookAt(...q);cam.updateProjectionMatrix();sun.target.position.set(q[0],q[1]*.5,0)};
 const mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
 const dolly=(p,p1,q,q1,u,f)=>look(mix(p,p1,ez(u)),mix(q,q1,ez(u)),f);
 const line=(x,a,b,c)=>{x.font=`800 ${c??60}px ${F}`;x.fillText(a,60,b)};
-export const kit={NEW,yard,P,hoover,crumbs,letter,phone,tuna,talk:()=>0,Dn,trousers,fkey,duck,tap,bath,R2,box,broom,salmon,biscuits,lock,fridge,C,D,V,caseP,bowl,chunks,tin,carrier,note,page,thermo,glove,dog,rabbit,parrot,shoes,wheel,pops,living,kitchen,car,vetr,exam,hall,T,S,M,G,add,sph,cyl,cap,rbox,text,mk,wall,all,F,cl,ez,pop,lerp,mix,put,look,dolly,line};
+export const kit={NEW,St,fish,sprig,yard,P,hoover,crumbs,letter,phone,tuna,talk:()=>0,Dn,trousers,fkey,duck,tap,bath,R2,box,broom,salmon,biscuits,lock,fridge,C,D,V,caseP,bowl,chunks,tin,carrier,note,page,thermo,glove,dog,rabbit,parrot,shoes,wheel,pops,living,kitchen,car,vetr,exam,hall,T,S,M,G,add,sph,cyl,cap,rbox,text,mk,wall,all,F,cl,ez,pop,lerp,mix,put,look,dolly,line};
 export {R,S,cam,hemi,sun};

@@ -1,0 +1,259 @@
+{
+ "title": "The airing cupboard",
+ "card": [
+  "WHAT'S GROWING IN",
+  "MY AIRING CUPBOARD"
+ ],
+ "approved": true,
+ "yt_title": "I found basil growing in my airing cupboard. I don't own basil",
+ "caption": "put it on my pasta. bit minty. cats have not forgiven me",
+ "hashtags": [
+  "cat",
+  "catsoftiktok",
+  "funny",
+  "animation",
+  "catnip"
+ ],
+ "highlight": [
+  "crop",
+  "cupboard",
+  "mugs",
+  "perfect",
+  "tenant",
+  "grown",
+  "really",
+  "stock",
+  "quality",
+  "flap",
+  "towel",
+  "basil",
+  "pasta",
+  "minty",
+  "fish",
+  "rent",
+  "knock",
+  "flap",
+  "white",
+  "word",
+  "customer",
+  "business",
+  "associates",
+  "are"
+ ],
+ "date": "2027-01-03",
+ "rooms": {
+  "pasta": "kitchen",
+  "minty": "kitchen",
+  "more": "kitchen"
+ },
+ "lines": [
+  {
+   "shot": "hook",
+   "who": "clive",
+   "text": "I am growing a crop in my tenant's cupboard.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "thud",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "mugs",
+   "who": "clive",
+   "text": "Three pots. Borrowed. His mugs, technically.",
+   "gap": 0.2
+  },
+  {
+   "shot": "perfect",
+   "who": "reggie",
+   "text": "Warm tank. No window. Nobody looks in here. It's perfect.",
+   "gap": 0.2
+  },
+  {
+   "shot": "tenant",
+   "who": "clive",
+   "text": "I talk to it every morning. It is my best tenant.",
+   "gap": 0.25
+  },
+  {
+   "shot": "grown",
+   "who": "clive",
+   "text": "By Thursday, it had grown. By Friday, it had really grown.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "rise",
+     2.2
+    ]
+   ]
+  },
+  {
+   "shot": "rule",
+   "who": "reggie",
+   "text": "Rule one, Clive. We don't roll in the stock.",
+   "gap": 0.2
+  },
+  {
+   "shot": "rolled",
+   "who": "clive",
+   "text": "I rolled in it once. For quality control.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "mew",
+     0.4
+    ]
+   ],
+   "hush": 1
+  },
+  {
+   "shot": "regret",
+   "who": "clive",
+   "text": "I remember nothing. I regret nothing.",
+   "gap": 0.3,
+   "hush": 1
+  },
+  {
+   "shot": "flap",
+   "who": "dave",
+   "text": "I've put a cat flap in the door. So you two can see yourselves out.",
+   "gap": 0.25
+  },
+  {
+   "shot": "towel",
+   "who": "clive",
+   "text": "Then the tenant needed a towel.",
+   "gap": 0.2
+  },
+  {
+   "shot": "isthat",
+   "who": "dave",
+   "text": "What's all this? Is that basil?",
+   "gap": 0.3
+  },
+  {
+   "shot": "jess",
+   "who": "dave",
+   "text": "Jess must have planted it. Lovely.",
+   "gap": 0.25
+  },
+  {
+   "shot": "basil",
+   "who": "clive",
+   "text": "He thinks it is basil.",
+   "gap": 0.2
+  },
+  {
+   "shot": "pasta",
+   "who": "clive",
+   "text": "He put it on his pasta. My stock. On pasta.",
+   "gap": 0.2
+  },
+  {
+   "shot": "minty",
+   "who": "dave",
+   "text": "Bit minty. Nice, that.",
+   "gap": 0.3,
+   "hush": 1
+  },
+  {
+   "shot": "more",
+   "who": "dave",
+   "text": "I might grow a bit more of that.",
+   "gap": 0.3,
+   "hush": 1
+  },
+  {
+   "shot": "loss",
+   "who": "reggie",
+   "text": "That's four fish heads he just ate.",
+   "gap": 0.15,
+   "take": 2,
+   "say": "That is four fish heads... he just ate."
+  },
+  {
+   "shot": "rent",
+   "who": "clive",
+   "text": "I have added it to his rent.",
+   "gap": 0.3,
+   "hush": 1
+  },
+  {
+   "shot": "knock",
+   "who": "clive",
+   "text": "Then came a knock. At the cat flap.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "thud",
+     2.3
+    ],
+    [
+     "thud",
+     2.6
+    ]
+   ]
+  },
+  {
+   "shot": "who",
+   "who": "reggie",
+   "text": "Who is it?",
+   "gap": 0.2
+  },
+  {
+   "shot": "white",
+   "who": "clive",
+   "text": "A white cat. One fish head. He did not say a word.",
+   "gap": 0.3,
+   "hush": 1
+  },
+  {
+   "shot": "customer",
+   "who": "reggie",
+   "text": "Clive. That's a customer.",
+   "gap": 0.3
+  },
+  {
+   "shot": "open",
+   "who": "clive",
+   "text": "We are open for business.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "rise",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shot": "name",
+   "who": "reggie",
+   "text": "What do we call the place?",
+   "gap": 0.15
+  },
+  {
+   "shot": "assoc",
+   "who": "clive",
+   "text": "Clive and Associates.",
+   "gap": 0.2
+  },
+  {
+   "shot": "me",
+   "who": "reggie",
+   "text": "I'm the associates?",
+   "gap": 0.2,
+   "hush": 1,
+   "take": 2,
+   "say": "I am the associates?"
+  },
+  {
+   "shot": "youare",
+   "who": "clive",
+   "text": "You are.",
+   "gap": 0.6,
+   "hush": 1
+  }
+ ]
+}

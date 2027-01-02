@@ -30,7 +30,7 @@ Saga (Kieron, 30 Dec 2026), from `008-reggie` on: Dave brings home Reggie from t
 - Every video has background sound from start to finish (Kieron, 30 Dec: it keeps viewers watching): `engine/sound.py` lays a room sound under the whole episode, even where the music stops for a joke. `rooms` in script.json maps shots to `flat` (default), `kitchen`, `bath`, `night`, `road` or `hoover` (the robot hoover's motor). Keep it well under the voices.
 - `episodes/<id>/script.json`: `date` (the day it goes out; give every approved episode one, two episodes to a day), lines (shot, who, text, gap, `fx`, `hush` = music stops, `say` = spoken differently), hook card, caption.
 - `episodes/<id>/shots.js`: one function per shot id. An episode without it is written but not animated yet.
-- `engine/stage.js`: reusable cast, props, rooms, camera. Add new props and rooms here.
+- `engine/stage.js`: reusable cast, props, rooms, camera. Add new props and rooms here. From `014-the-airing-cupboard` on, the hall door has a cat flap (Dave fits it in that episode): set `hall.catflap.visible=true` in every hall shot. The tuna boxes stay stacked in the hall (`put(tuna,-1.5,0,-1.7)`). Series 2 sets: `yard` (back yard, bins, the catnip plant) and `airing` (the airing cupboard, `airing.grow(0..1)`); street cats are `St[0..2]`, payment is `fish` heads.
 - `engine/voices.py <id>`: records new or changed lines (free) into `episodes/<id>/voice/`; commit them. Add `"take": 2` to a line
   to re-record it. Kieron picked Clive's voice ("voice C": Chatterbox Turbo reading as `engine/voices/clive.flac`): don't change it.
 - `engine/sound.py <id>`: mixes voices, music and effects, and sets the timing. `engine/render.js <id>`: the video, or
